@@ -1218,13 +1218,27 @@ const supabaseClient = window.supabase.createClient(
     const result = await Promise.race([
       supabaseClient.from("clubs").select("id").limit(1),
       new Promise((_, reject) =>
-        setTimeout(() => reject(new Error("Connection timed out")), 10000)
+        setTimeout(
+          () => reject(new Error("Connection timed out")),
+          10000
+        )
       )
     ]);
 
     if (result.error) {
       throw result.error;
     }
+
+    status.textContent = "Connected to Supabase!";
+    status.style.color = "#287a52";
+
+  } catch (error) {
+    status.textContent = "Connection issue: " + error.message;
+    status.style.color = "#b45309";
+  }
+}
+
+checkSupabaseConnection();
 
     status.textContent = "Connected to Supabase!";
     status.style.color = "#287a52";
