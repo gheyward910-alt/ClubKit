@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -346,10 +345,6 @@ h1 {
   font-size:13px;
 }
 .field textarea { min-height:110px; resize:vertical }
-.field input:focus,.field textarea:focus,.field select:focus {
-  border-color:var(--rose);
-  box-shadow:0 0 0 3px #efd4d155;
-}
 .form-actions {
   display:flex;
   gap:8px;
@@ -484,10 +479,9 @@ h1 {
 </head>
 
 <body>
-  <p id="connection-status"
-   style="padding:12px;text-align:center;">
-  Checking Supabase connection...
-</p>
+  <p id="connection-status" style="padding:12px;text-align:center;">
+    Checking Supabase connection...
+  </p>
 <div class="app">
 
 <aside class="sidebar">
@@ -531,7 +525,6 @@ h1 {
 
 <main>
 
-<!-- Privacy notice -->
 <div class="privacy-notice">
   <span style="font-size:20px">🔒</span>
   <div>
@@ -1201,36 +1194,55 @@ $("#downloadHandoff").addEventListener("click",() => {
 renderAll();
 updateClubBranding();
 </script>
-  <script>
+
+<!-- Supabase connection check -->
+<script>
 const SUPABASE_URL = "https://utzifvcrbnezplknwadh.supabase.co/rest/v1/";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OHlHKBCz32HpS8t2Pzu-vw__QtnD9Cb";
-
-const supabaseClient = window.supabase.createClient(
-  https://utzifvcrbnezplknwadh.supabase.co/rest/v1/,
-  sb_publishable_OHlHKBCz32HpS8t2Pzu-vw__QtnD9Cb
-);
 
 async function checkSupabaseConnection() {
   const status = document.getElementById("connection-status");
 
-  if (!status) return;
-
-  status.textContent = "Checking Supabase connection...";
-
   try {
-    const { error } = await supabaseClient
-      .from("clubs")
-      .select("id")
-      .limit(1);
+    status.textContent = "Checking Supabase connection...";
 
-    if (error) {
-      status.textContent =
-        "Supabase reached. Database response: " + error.message;
-      status.style.color = "#b45309";
-    } else {
-      status.textContent = "Connected to Supabase!";
-      status.style.color = "#287a52";
+    if (!window.supabase || !window.supabase.createClient) {
+      throw new Error("Supabase library did not load.");
     }
+
+    if (
+      !SUPABASE_URL.startsWith("https://") ||
+      SUPABASE_URL.includes("PASTE_YOUR") ||
+      !SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_")
+    ) {
+      throw new Error("Add your Supabase Project URL and publishable key.");
+    }
+
+    // Create the Supabase client for future app integration.
+    window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    // Check whether the Supabase Auth service is reachable.
+    const response = await fetch(
+      SUPABASE_URL + "/auth/v1/health",
+      {
+        method: "GET",
+        headers: {
+          "apikey": SUPABASE_PUBLISHABLE_KEY
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Supabase returned HTTP " + response.status);
+    }
+
+    status.textContent =
+      "Supabase is reachable! ClubKit data is still saved in this browser.";
+    status.style.color = "#287a52";
+
   } catch (error) {
     status.textContent = "Connection issue: " + error.message;
     status.style.color = "#b45309";
