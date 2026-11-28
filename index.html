@@ -6,208 +6,419 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f7eee9">
 <title>ClubKit | Organize your club</title>
+
 <style>
 :root {
-  --cream:#fbf7f2; --paper:#fffdfa; --pink:#efd4d1;
-  --pink2:#f6e6e2; --rose:#c98984; --brown:#60463d;
-  --muted:#927d73; --line:#eaded6; --green:#71816c;
+  --cream:#fbf7f2;
+  --paper:#fffdfa;
+  --pink:#efd4d1;
+  --pink2:#f6e6e2;
+  --rose:#c98984;
+  --brown:#60463d;
+  --muted:#927d73;
+  --line:#eaded6;
+  --green:#71816c;
   --shadow:0 12px 35px rgba(96,70,61,.08);
 }
 * { box-sizing:border-box }
 body {
-  margin:0; background:var(--cream); color:var(--brown);
+  margin:0;
+  background:var(--cream);
+  color:var(--brown);
   font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 button,input,textarea,select { font:inherit }
 button { cursor:pointer }
 .app { display:flex; min-height:100vh }
 .sidebar {
-  width:245px; background:#f4e7e2; border-right:1px solid var(--line);
-  padding:28px 18px; display:flex; flex-direction:column;
-  gap:28px; flex-shrink:0;
+  width:245px;
+  background:#f4e7e2;
+  border-right:1px solid var(--line);
+  padding:28px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+  flex-shrink:0;
 }
-.brand { display:flex; align-items:center; gap:11px; padding:0 10px }
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:0 10px;
+}
 .brand-mark {
-  width:39px; height:39px; border-radius:13px; background:var(--brown);
-  color:white; display:grid; place-items:center; font-family:Georgia,serif;
-  font-size:22px;
+  width:43px;
+  height:43px;
+  border-radius:14px;
+  background:var(--brown);
+  color:white;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
 }
-.brand strong { font-family:Georgia,serif; font-size:22px; letter-spacing:.4px }
+.brand strong {
+  font-family:Georgia,serif;
+  font-size:22px;
+  letter-spacing:.4px;
+}
 .brand small {
-  display:block; font-size:10px; letter-spacing:2px;
-  color:var(--muted); margin-top:2px;
+  display:block;
+  font-size:10px;
+  letter-spacing:1.5px;
+  color:var(--muted);
+  margin-top:3px;
+}
+.brand-logo {
+  width:43px;
+  height:43px;
+  border-radius:14px;
+  object-fit:contain;
+  background:white;
+  padding:3px;
 }
 .nav-label {
-  font-size:10px; letter-spacing:1.8px; text-transform:uppercase;
-  color:#a58f84; padding:0 12px; margin-bottom:8px;
+  font-size:10px;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  color:#a58f84;
+  padding:0 12px;
+  margin-bottom:8px;
 }
 nav { display:grid; gap:5px }
 .nav-btn {
-  border:0; background:transparent; color:#806b61; padding:12px;
-  border-radius:12px; text-align:left; display:flex; gap:12px;
-  align-items:center; font-weight:600; font-size:13px;
+  border:0;
+  background:transparent;
+  color:#806b61;
+  padding:12px;
+  border-radius:12px;
+  text-align:left;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  font-weight:600;
+  font-size:13px;
 }
-.nav-btn span { width:20px; text-align:center; font-size:16px }
+.nav-btn span {
+  width:20px;
+  text-align:center;
+  font-size:16px;
+}
 .nav-btn:hover,.nav-btn.active {
-  background:#fffaf7; color:var(--brown);
+  background:#fffaf7;
+  color:var(--brown);
   box-shadow:0 4px 14px rgba(96,70,61,.05);
 }
 .sidebar-note {
-  margin-top:auto; background:#fff9f5; border:1px solid var(--line);
-  padding:16px; border-radius:16px; font-size:12px;
-  line-height:1.6; color:var(--muted);
+  margin-top:auto;
+  background:#fff9f5;
+  border:1px solid var(--line);
+  padding:16px;
+  border-radius:16px;
+  font-size:12px;
+  line-height:1.6;
+  color:var(--muted);
 }
-.sidebar-note b { color:var(--brown); display:block; margin-bottom:4px }
+.sidebar-note b {
+  color:var(--brown);
+  display:block;
+  margin-bottom:4px;
+}
 main {
-  flex:1; min-width:0; padding:32px clamp(18px,4vw,52px) 60px;
-  max-width:1500px; margin:0 auto; width:100%;
+  flex:1;
+  min-width:0;
+  padding:32px clamp(18px,4vw,52px) 60px;
+  max-width:1500px;
+  margin:0 auto;
+  width:100%;
 }
 .topbar {
-  display:flex; justify-content:space-between; align-items:center;
-  margin-bottom:28px; gap:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:28px;
+  gap:15px;
 }
 .eyebrow {
-  font-size:11px; text-transform:uppercase; letter-spacing:2px;
-  color:var(--rose); font-weight:700;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  color:var(--rose);
+  font-weight:700;
 }
 h1 {
-  font-family:Georgia,serif; font-weight:500;
-  font-size:clamp(29px,4vw,42px); margin:7px 0 5px;
+  font-family:Georgia,serif;
+  font-weight:500;
+  font-size:clamp(29px,4vw,42px);
+  margin:7px 0 5px;
 }
 .subtitle { color:var(--muted); font-size:14px }
 .date-pill {
-  background:var(--paper); border:1px solid var(--line);
-  padding:11px 15px; border-radius:30px; font-size:12px;
-  color:var(--muted); white-space:nowrap;
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:11px 15px;
+  border-radius:30px;
+  font-size:12px;
+  color:var(--muted);
+  white-space:nowrap;
 }
 .view { display:none }
 .view.active { display:block }
 .hero {
   background:linear-gradient(115deg,#f1d9d4,#f8eae4 65%,#f4e4d9);
-  border-radius:22px; padding:26px 30px; display:flex;
-  align-items:center; justify-content:space-between; gap:20px;
-  margin-bottom:22px; overflow:hidden;
+  border-radius:22px;
+  padding:26px 30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:22px;
+  overflow:hidden;
 }
 .hero h2 {
-  font-family:Georgia,serif; font-size:28px;
-  font-weight:500; margin:0 0 8px;
+  font-family:Georgia,serif;
+  font-size:28px;
+  font-weight:500;
+  margin:0 0 8px;
 }
 .hero p {
-  margin:0; color:#806b61; font-size:13px;
-  line-height:1.6; max-width:480px;
+  margin:0;
+  color:#806b61;
+  font-size:13px;
+  line-height:1.6;
+  max-width:480px;
 }
 .hero-art { font-size:68px; opacity:.72; padding:0 20px }
 .stats {
-  display:grid; grid-template-columns:repeat(4,1fr);
-  gap:14px; margin-bottom:22px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:22px;
 }
 .stat,.panel,.card {
-  background:var(--paper); border:1px solid var(--line);
-  border-radius:18px; box-shadow:var(--shadow);
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:var(--shadow);
 }
 .stat { padding:18px }
 .stat-label {
-  color:var(--muted); font-size:11px;
-  text-transform:uppercase; letter-spacing:1px;
+  color:var(--muted);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
 }
-.stat-value { font-family:Georgia,serif; font-size:30px; margin:9px 0 3px }
+.stat-value {
+  font-family:Georgia,serif;
+  font-size:30px;
+  margin:9px 0 3px;
+}
 .stat-foot { font-size:11px; color:var(--muted) }
 .content-grid {
-  display:grid; grid-template-columns:1.25fr .85fr; gap:17px;
+  display:grid;
+  grid-template-columns:1.25fr .85fr;
+  gap:17px;
 }
 .panel { padding:21px; margin-bottom:17px }
 .panel-head {
-  display:flex; align-items:center; justify-content:space-between;
-  gap:12px; margin-bottom:15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:15px;
 }
 .panel h3,.card h3 {
-  font-family:Georgia,serif; font-size:20px;
-  font-weight:500; margin:0;
+  font-family:Georgia,serif;
+  font-size:20px;
+  font-weight:500;
+  margin:0;
 }
 .panel-head small { color:var(--muted); font-size:11px }
 .btn {
-  border:0; border-radius:11px; padding:10px 14px;
-  background:var(--brown); color:white; font-weight:650; font-size:12px;
+  border:0;
+  border-radius:11px;
+  padding:10px 14px;
+  background:var(--brown);
+  color:white;
+  font-weight:650;
+  font-size:12px;
 }
 .btn:hover { background:#78594d }
 .btn.light { background:var(--pink2); color:var(--brown) }
-.btn.outline { background:transparent; border:1px solid var(--line); color:var(--brown) }
+.btn.outline {
+  background:transparent;
+  border:1px solid var(--line);
+  color:var(--brown);
+}
 .btn.danger { background:#f7e7e4; color:#a45e57 }
-.row { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
 .list { display:grid; gap:9px }
 .item {
-  display:flex; align-items:center; gap:11px; padding:12px;
-  background:#fffaf7; border:1px solid #f0e6df; border-radius:12px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:12px;
+  background:#fffaf7;
+  border:1px solid #f0e6df;
+  border-radius:12px;
 }
 .item-main { min-width:0; flex:1 }
 .item-title { font-size:13px; font-weight:650 }
 .item-meta { font-size:11px; color:var(--muted); margin-top:4px }
-.dot { width:9px; height:9px; border-radius:50%; background:var(--rose); flex-shrink:0 }
+.dot {
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--rose);
+  flex-shrink:0;
+}
 .empty {
-  padding:22px; text-align:center; color:var(--muted);
-  font-size:13px; background:#fffaf7; border-radius:12px;
+  padding:22px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  background:#fffaf7;
+  border-radius:12px;
 }
 .small-action {
-  border:0; background:transparent; color:var(--muted);
-  font-size:17px; padding:4px;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:17px;
+  padding:4px;
 }
 .page-tools {
-  display:flex; justify-content:space-between; align-items:center;
-  gap:12px; margin:10px 0 18px; flex-wrap:wrap;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin:10px 0 18px;
+  flex-wrap:wrap;
 }
 .page-tools p { color:var(--muted); font-size:13px; margin:0 }
-.form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
 .field { display:grid; gap:6px; margin-bottom:12px }
-.field label { font-size:11px; font-weight:700; color:#806b61 }
+.field label {
+  font-size:11px;
+  font-weight:700;
+  color:#806b61;
+}
 .field input,.field textarea,.field select {
-  width:100%; border:1px solid var(--line); border-radius:10px;
-  background:#fffaf7; padding:11px 12px; color:var(--brown); outline:none;
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fffaf7;
+  padding:11px 12px;
+  color:var(--brown);
+  outline:none;
   font-size:13px;
 }
 .field textarea { min-height:110px; resize:vertical }
 .field input:focus,.field textarea:focus,.field select:focus {
-  border-color:var(--rose); box-shadow:0 0 0 3px #efd4d155;
+  border-color:var(--rose);
+  box-shadow:0 0 0 3px #efd4d155;
 }
-.form-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:6px }
+.form-actions {
+  display:flex;
+  gap:8px;
+  justify-content:flex-end;
+  margin-top:6px;
+}
 .calendar-head { display:flex; align-items:center; gap:10px }
 .calendar-head strong {
-  font-family:Georgia,serif; font-size:19px; font-weight:500;
-  min-width:145px; text-align:center;
+  font-family:Georgia,serif;
+  font-size:19px;
+  font-weight:500;
+  min-width:145px;
+  text-align:center;
 }
 .calendar { display:grid; grid-template-columns:repeat(7,1fr); gap:7px }
 .weekday {
-  text-align:center; color:var(--muted); font-size:10px;
-  text-transform:uppercase; padding:8px 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  text-transform:uppercase;
+  padding:8px 0;
 }
 .day {
-  min-height:82px; background:#fffaf7; border:1px solid #f0e6df;
-  border-radius:11px; padding:8px; font-size:12px;
+  min-height:82px;
+  background:#fffaf7;
+  border:1px solid #f0e6df;
+  border-radius:11px;
+  padding:8px;
+  font-size:12px;
 }
 .day.muted { opacity:.4 }
 .day.today { border:1.5px solid var(--rose); background:#fff5f2 }
 .day-num { font-weight:700 }
 .day-event {
-  font-size:9px; background:var(--pink2); padding:4px 5px;
-  border-radius:5px; margin-top:5px; overflow:hidden;
-  text-overflow:ellipsis; white-space:nowrap;
+  font-size:9px;
+  background:var(--pink2);
+  padding:4px 5px;
+  border-radius:5px;
+  margin-top:5px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
-.badge { font-size:10px; border-radius:30px; padding:5px 8px; background:var(--pink2); color:#8d625d }
+.badge {
+  font-size:10px;
+  border-radius:30px;
+  padding:5px 8px;
+  background:var(--pink2);
+  color:#8d625d;
+}
 .badge.done { background:#e8eee5; color:#64745f }
 .money { font-family:Georgia,serif; font-size:25px }
-.note-card { background:#fffaf7; border:1px solid #f0e6df; border-radius:12px; padding:14px }
-.note-card p { font-size:12px; color:var(--muted); white-space:pre-wrap; line-height:1.5 }
-.footer { text-align:center; color:#ad9a90; font-size:10px; margin-top:35px; letter-spacing:.4px }
+.note-card {
+  background:#fffaf7;
+  border:1px solid #f0e6df;
+  border-radius:12px;
+  padding:14px;
+}
+.note-card p {
+  font-size:12px;
+  color:var(--muted);
+  white-space:pre-wrap;
+  line-height:1.5;
+}
+.footer {
+  text-align:center;
+  color:#ad9a90;
+  font-size:10px;
+  margin-top:35px;
+  letter-spacing:.4px;
+}
 .modal-backdrop {
-  position:fixed; inset:0; background:#39282166; display:none;
-  align-items:center; justify-content:center; padding:18px; z-index:10;
+  position:fixed;
+  inset:0;
+  background:#39282166;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:10;
 }
 .modal-backdrop.open { display:flex }
 .modal {
-  background:var(--paper); border-radius:20px; padding:23px;
-  width:min(480px,100%); max-height:90vh; overflow:auto;
+  background:var(--paper);
+  border-radius:20px;
+  padding:23px;
+  width:min(480px,100%);
+  max-height:90vh;
+  overflow:auto;
   box-shadow:0 20px 70px #39282133;
 }
 .modal h2 { font-family:Georgia,serif; font-weight:500; margin:0 0 18px }
+
 @media(max-width:900px) {
   .sidebar { width:205px }
   .stats { grid-template-columns:repeat(2,1fr) }
@@ -216,11 +427,19 @@ h1 {
 @media(max-width:650px) {
   .app { display:block }
   .sidebar {
-    width:100%; padding:13px 14px; display:block;
-    border-right:0; border-bottom:1px solid var(--line);
+    width:100%;
+    padding:13px 14px;
+    display:block;
+    border-right:0;
+    border-bottom:1px solid var(--line);
   }
   .brand { padding:0 3px }
-  .sidebar nav { display:flex; overflow:auto; margin-top:13px; gap:5px }
+  .sidebar nav {
+    display:flex;
+    overflow:auto;
+    margin-top:13px;
+    gap:5px;
+  }
   .nav-label,.sidebar-note { display:none }
   .nav-btn { white-space:nowrap; padding:9px 11px; font-size:11px }
   .nav-btn span { font-size:14px; width:auto }
@@ -239,13 +458,28 @@ h1 {
 }
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <aside class="sidebar">
   <div class="brand">
-    <div class="brand-mark">C</div>
-    <div><strong>ClubKit</strong><small>ORGANIZE YOUR CLUB</small></div>
+    <div id="brandLogoContainer" class="brand-mark">
+      <svg viewBox="0 0 48 48" width="29" height="29"
+           fill="none" stroke="currentColor" stroke-width="2.8"
+           stroke-linecap="round" stroke-linejoin="round">
+        <rect x="7" y="11" width="34" height="32" rx="7"/>
+        <path d="M16 7v9M32 7v9M7 21h34"/>
+        <rect x="13" y="26" width="7" height="7" rx="1.5"/>
+        <path d="m25 29 3 3 6-7"/>
+      </svg>
+    </div>
+    <div>
+      <strong id="brandName">ClubKit</strong>
+      <small>PLAN · ORGANIZE · LEAD</small>
+    </div>
   </div>
+
   <div>
     <div class="nav-label">Workspace</div>
     <nav id="navigation">
@@ -256,9 +490,15 @@ h1 {
       <button class="nav-btn" type="button" data-view="meetings"><span>▤</span>Meeting notes</button>
       <button class="nav-btn" type="button" data-view="budget"><span>＄</span>Budget tracker</button>
       <button class="nav-btn" type="button" data-view="handoff"><span>⇢</span>Officer handoff</button>
+      <button class="nav-btn" type="button" data-view="settings"><span>⚙</span>Club settings</button>
     </nav>
   </div>
-  <div class="sidebar-note"><b>A little more organized.</b>Keep your club's plans, tasks, and ideas in one calm place. This demo saves data in this browser only.</div>
+
+  <div class="sidebar-note">
+    <b>A little more organized.</b>
+    Keep your club's plans, tasks, and ideas in one calm place.
+    This demo saves data in this browser only.
+  </div>
 </aside>
 
 <main>
@@ -273,20 +513,32 @@ h1 {
 
 <section class="view active" id="view-dashboard">
   <div class="hero">
-    <div><div class="eyebrow">MAKE THINGS HAPPEN</div><h2>Big plans start here.</h2>
-    <p>Keep your club's events, responsibilities, and ideas together. One organized space, fewer things to forget.</p></div>
+    <div>
+      <div class="eyebrow">MAKE THINGS HAPPEN</div>
+      <h2 id="dashboardClubName">Big plans start here.</h2>
+      <p>Keep your club's events, responsibilities, and ideas together. One organized space, fewer things to forget.</p>
+    </div>
     <div class="hero-art">✿</div>
   </div>
+
   <div class="stats">
     <div class="stat"><div class="stat-label">Open tasks</div><div class="stat-value" id="statTasks">0</div><div class="stat-foot">Things still to do</div></div>
     <div class="stat"><div class="stat-label">Upcoming events</div><div class="stat-value" id="statEvents">0</div><div class="stat-foot">On your club calendar</div></div>
     <div class="stat"><div class="stat-label">Meeting notes</div><div class="stat-value" id="statMeetings">0</div><div class="stat-foot">Saved in this workspace</div></div>
     <div class="stat"><div class="stat-label">Budget balance</div><div class="stat-value" id="statBalance">$0</div><div class="stat-foot">Based on entries below</div></div>
   </div>
+
   <div class="content-grid">
-    <div class="panel"><div class="panel-head"><h3>Upcoming events</h3><button class="btn light" type="button" data-go="events">View all</button></div><div class="list" id="dashEvents"></div></div>
-    <div class="panel"><div class="panel-head"><h3>Task focus</h3><button class="btn light" type="button" data-go="tasks">View tasks</button></div><div class="list" id="dashTasks"></div></div>
+    <div class="panel">
+      <div class="panel-head"><h3>Upcoming events</h3><button class="btn light" type="button" data-go="events">View all</button></div>
+      <div class="list" id="dashEvents"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Task focus</h3><button class="btn light" type="button" data-go="tasks">View tasks</button></div>
+      <div class="list" id="dashTasks"></div>
+    </div>
   </div>
+
   <div class="panel">
     <div class="panel-head"><h3>Quick start</h3><small>Choose what you want to organize</small></div>
     <div class="row" style="flex-wrap:wrap;justify-content:flex-start">
@@ -298,7 +550,8 @@ h1 {
 </section>
 
 <section class="view" id="view-calendar">
-  <div class="page-tools"><p>See your club's dates and deadlines at a glance.</p>
+  <div class="page-tools">
+    <p>See your club's dates and deadlines at a glance.</p>
     <div class="calendar-head">
       <button class="btn outline" type="button" id="prevMonth">‹</button>
       <strong id="monthLabel"></strong>
@@ -337,18 +590,61 @@ h1 {
 
 <section class="view" id="view-handoff">
   <div class="page-tools"><p>Make it easier for the next team to continue the work.</p><button class="btn" type="button" id="downloadHandoff">↓ Download handoff</button></div>
-  <div class="hero"><div><div class="eyebrow">LEADERSHIP TRANSITION</div><h2>Leave the club in good hands.</h2>
-    <p>Bring together upcoming events, unfinished tasks, budget notes, and meeting records in one handoff summary.</p></div><div class="hero-art">♡</div></div>
+  <div class="hero">
+    <div><div class="eyebrow">LEADERSHIP TRANSITION</div><h2>Leave the club in good hands.</h2>
+    <p>Bring together upcoming events, unfinished tasks, budget notes, and meeting records in one handoff summary.</p></div>
+    <div class="hero-art">♡</div>
+  </div>
   <div class="content-grid">
     <div class="panel"><div class="panel-head"><h3>Upcoming events</h3></div><div class="list" id="handoffEvents"></div></div>
     <div class="panel"><div class="panel-head"><h3>Open tasks</h3></div><div class="list" id="handoffTasks"></div></div>
   </div>
-  <div class="panel"><div class="panel-head"><h3>Handoff notes</h3></div>
-    <div class="field"><label>Helpful information for the next officers</label>
+  <div class="panel">
+    <div class="panel-head"><h3>Handoff notes</h3></div>
+    <div class="field">
+      <label>Helpful information for the next officers</label>
       <textarea id="handoffNotes" placeholder="Write recurring steps, helpful reminders, and where club resources are kept. Do not include passwords or private student information."></textarea>
     </div>
     <button class="btn" type="button" id="saveHandoff">Save notes</button>
     <span id="handoffSaved" class="item-meta" style="margin-left:10px"></span>
+  </div>
+</section>
+
+<section class="view" id="view-settings">
+  <div class="page-tools"><p>Make ClubKit feel like your own club workspace.</p></div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Club identity</h3>
+      <small>Personalize your workspace</small>
+    </div>
+
+    <div class="field">
+      <label for="clubNameInput">Club name</label>
+      <input id="clubNameInput" type="text" maxlength="60" placeholder="Enter your club name">
+    </div>
+
+    <div class="field">
+      <label for="clubLogoInput">Upload your club logo</label>
+      <input id="clubLogoInput" type="file" accept="image/png,image/jpeg,image/webp">
+      <small class="item-meta">Use a PNG, JPG, or WebP image under 500 KB.</small>
+    </div>
+
+    <div id="logoPreview" style="margin:15px 0"></div>
+
+    <button class="btn" type="button" id="saveClubSettings">Save club settings</button>
+    <span id="clubSettingsSaved" class="item-meta" style="margin-left:10px"></span>
+  </div>
+
+  <div class="panel">
+    <h3>Brand colors</h3>
+    <p class="item-meta">ClubKit uses its signature cream, blush pink, beige, and warm brown colors.</p>
+    <div class="row" style="justify-content:flex-start;flex-wrap:wrap">
+      <div style="width:38px;height:38px;border-radius:10px;background:#fbf7f2;border:1px solid #eaded6"></div>
+      <div style="width:38px;height:38px;border-radius:10px;background:#efd4d1"></div>
+      <div style="width:38px;height:38px;border-radius:10px;background:#c98984"></div>
+      <div style="width:38px;height:38px;border-radius:10px;background:#60463d"></div>
+    </div>
   </div>
 </section>
 
@@ -381,7 +677,8 @@ const state = {
   events:read("events",[]),
   meetings:read("meetings",[]),
   budget:read("budget",[]),
-  handoff:read("handoff","")
+  handoff:read("handoff",""),
+  profile:read("profile",{name:"ClubKit",logo:""})
 };
 
 let monthCursor = new Date();
@@ -443,12 +740,12 @@ function renderTasks() {
 
   $("#taskList").innerHTML = state.tasks.slice().sort((a,b) => Number(a.done)-Number(b.done))
     .map(t => `<div class="item">
-      <input type="checkbox" data-toggle-task="${t.id}" ${t.done?"checked":""} aria-label="Complete task">
+      <input type="checkbox" data-toggle-task="${safe(t.id)}" ${t.done?"checked":""} aria-label="Complete task">
       <div class="item-main">
         <div class="item-title" style="${t.done?"text-decoration:line-through;color:#a99a91":""}">${safe(t.title)}</div>
         <div class="item-meta">${t.due?"Due "+dateFmt(t.due):"No due date"} · ${safe(t.priority||"Normal")} priority</div>
       </div>
-      <button class="small-action" type="button" data-delete="tasks" data-id="${t.id}" aria-label="Delete task">×</button>
+      <button class="small-action" type="button" data-delete="tasks" data-id="${safe(t.id)}" aria-label="Delete task">×</button>
     </div>`).join("") || empty("No tasks yet. Add one to get started.");
 }
 
@@ -457,7 +754,7 @@ function renderEvents() {
 
   $("#eventList").innerHTML = list.map(e =>
     item(e.title,`${dateFmt(e.date)}${e.time?" · "+e.time:""}${e.location?" · "+e.location:""}`,
-    `<button class="small-action" type="button" data-delete="events" data-id="${e.id}" aria-label="Delete event">×</button>`)
+    `<button class="small-action" type="button" data-delete="events" data-id="${safe(e.id)}" aria-label="Delete event">×</button>`)
   ).join("") || empty("No events planned yet.");
 
   $("#calendarEvents").innerHTML = list.map(e =>
@@ -502,7 +799,7 @@ function renderMeetings() {
   $("#meetingList").innerHTML = state.meetings.slice().reverse().map(n =>
     `<div class="note-card">
       <div class="row"><div class="item-title">${safe(n.title)}</div>
-      <button class="small-action" type="button" data-delete="meetings" data-id="${n.id}">×</button></div>
+      <button class="small-action" type="button" data-delete="meetings" data-id="${safe(n.id)}">×</button></div>
       <div class="item-meta">${dateFmt(n.date)}</div><p>${safe(n.notes)}</p>
     </div>`
   ).join("") || empty("No meeting notes saved yet.");
@@ -519,7 +816,7 @@ function renderBudget() {
   $("#budgetList").innerHTML = state.budget.slice().reverse().map(x =>
     item(x.title,`${dateFmt(x.date)} · ${x.type==="income"?"Income":"Expense"}`,
     `<strong style="color:${x.type==="income"?"#71816c":"#a45e57"}">${x.type==="income"?"+":"−"}${money(x.amount)}</strong>
-    <button class="small-action" type="button" data-delete="budget" data-id="${x.id}">×</button>`)
+    <button class="small-action" type="button" data-delete="budget" data-id="${safe(x.id)}">×</button>`)
   ).join("") || empty("No budget entries yet. Add an income or expense to begin.");
 }
 
@@ -550,10 +847,104 @@ const titles = {
   events:["Event planner","Give every club activity a plan."],
   meetings:["Meeting notebook","Keep decisions and follow-ups together."],
   budget:["Budget tracker","Keep an eye on planned club funds."],
-  handoff:["Officer handoff","Help the next leadership team pick up where you left off."]
+  handoff:["Officer handoff","Help the next leadership team pick up where you left off."],
+  settings:["Club settings","Personalize your club workspace."]
 };
 
-/* Each sidebar button receives its own click listener. */
+function updateClubBranding() {
+  const name = state.profile.name || "ClubKit";
+  $("#brandName").textContent = name;
+  $("#dashboardClubName").textContent = name==="ClubKit" ? "Big plans start here." : "Welcome to "+name+"!";
+  document.title = name+" | Organize your club";
+
+  const container = $("#brandLogoContainer");
+
+  if (state.profile.logo) {
+    container.className = "";
+    container.innerHTML = `<img class="brand-logo" src="${state.profile.logo}" alt="Club logo">`;
+  } else {
+    container.className = "brand-mark";
+    container.innerHTML = `<svg viewBox="0 0 48 48" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="11" width="34" height="32" rx="7"/><path d="M16 7v9M32 7v9M7 21h34"/><rect x="13" y="26" width="7" height="7" rx="1.5"/><path d="m25 29 3 3 6-7"/></svg>`;
+  }
+}
+
+function renderClubSettings() {
+  $("#clubNameInput").value = state.profile.name || "ClubKit";
+
+  $("#logoPreview").innerHTML = state.profile.logo
+    ? `<img src="${state.profile.logo}" alt="Club logo preview" style="width:100px;height:100px;object-fit:contain;border-radius:15px;background:#fffaf7;padding:8px">`
+    : `<div class="brand-mark" style="width:75px;height:75px"><span style="font-size:30px">C</span></div>`;
+
+  $("#clubSettingsSaved").textContent = "";
+}
+
+$("#clubLogoInput").addEventListener("change",() => {
+  const file = $("#clubLogoInput").files[0];
+  if (!file) return;
+
+  if (!["image/png","image/jpeg","image/webp"].includes(file.type)) {
+    alert("Please choose a PNG, JPG, or WebP image.");
+    $("#clubLogoInput").value = "";
+    return;
+  }
+
+  if (file.size > 500*1024) {
+    alert("Please choose an image smaller than 500 KB.");
+    $("#clubLogoInput").value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    $("#logoPreview").innerHTML =
+      `<img src="${reader.result}" alt="Logo preview" style="width:100px;height:100px;object-fit:contain;border-radius:15px;background:#fffaf7;padding:8px">`;
+  };
+  reader.readAsDataURL(file);
+});
+
+$("#saveClubSettings").addEventListener("click",() => {
+  const name = $("#clubNameInput").value.trim();
+
+  if (!name) {
+    alert("Please enter a club name.");
+    return;
+  }
+
+  const file = $("#clubLogoInput").files[0];
+
+  const saveProfile = () => {
+    state.profile.name = name;
+    save("profile");
+    updateClubBranding();
+    renderClubSettings();
+    $("#clubSettingsSaved").textContent = "Your settings have been saved!";
+  };
+
+  if (!file) {
+    saveProfile();
+    return;
+  }
+
+  if (file.size > 500*1024) {
+    alert("Please choose an image smaller than 500 KB.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    state.profile.logo = reader.result;
+    saveProfile();
+  };
+
+  reader.onerror = () => {
+    alert("The logo could not be loaded. Please try again.");
+  };
+
+  reader.readAsDataURL(file);
+});
+
+/* Sidebar navigation */
 document.querySelectorAll(".nav-btn").forEach(button => {
   button.addEventListener("click",function() {
     const name = this.getAttribute("data-view");
@@ -567,16 +958,20 @@ document.querySelectorAll(".nav-btn").forEach(button => {
     selectedView.classList.add("active");
     this.classList.add("active");
 
-    $("#pageTitle").textContent = titles[name][0];
+    $("#pageTitle").textContent = name==="dashboard" && state.profile.name!=="ClubKit"
+      ? "Welcome to "+state.profile.name
+      : titles[name][0];
+
     $("#pageSubtitle").textContent = titles[name][1];
 
     if (name==="handoff") renderHandoff();
+    if (name==="settings") renderClubSettings();
 
     window.scrollTo(0,0);
   });
 });
 
-/* Dashboard shortcuts and other action buttons. */
+/* Dashboard shortcuts and other action buttons */
 document.addEventListener("click",e => {
   const go = e.target.closest("[data-go]");
   if (go) {
@@ -624,6 +1019,7 @@ function closeModal() {
 }
 
 $("#closeModal").addEventListener("click",closeModal);
+
 $("#modalBackdrop").addEventListener("click",e => {
   if (e.target===$("#modalBackdrop")) closeModal();
 });
@@ -709,8 +1105,10 @@ function openModal(type) {
     }
 
     const key = {
-      "add-task":"tasks","add-event":"events",
-      "add-meeting":"meetings","add-budget":"budget"
+      "add-task":"tasks",
+      "add-event":"events",
+      "add-meeting":"meetings",
+      "add-budget":"budget"
     }[type];
 
     save(key);
@@ -726,8 +1124,10 @@ $("#saveHandoff").addEventListener("click",() => {
 });
 
 $("#downloadHandoff").addEventListener("click",() => {
+  const clubName = state.profile.name || "ClubKit";
+
   const lines = [
-    "CLUBKIT — OFFICER HANDOFF",
+    clubName.toUpperCase()+" — OFFICER HANDOFF",
     "Generated: "+new Date().toLocaleDateString(),
     "",
     "UPCOMING EVENTS",
@@ -757,8 +1157,9 @@ $("#downloadHandoff").addEventListener("click",() => {
   setTimeout(() => URL.revokeObjectURL(url),1000);
 });
 
-/* Render the app after the page elements are ready. */
+/* Initial setup */
 renderAll();
+updateClubBranding();
 </script>
 </body>
 </html>
