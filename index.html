@@ -1202,36 +1202,35 @@ renderAll();
 updateClubBranding();
 </script>
   <script>
-const SUPABASE_URL = "https://utzifvcrbnezplknwadh.supabase.co";
+const SUPABASE_URL = "https://utzifvcrbnezplknwadh.supabase.co/rest/v1/";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OHlHKBCz32HpS8t2Pzu-vw__QtnD9Cb";
 
 const supabaseClient = window.supabase.createClient(
   https://utzifvcrbnezplknwadh.supabase.co/rest/v1/,
   sb_publishable_OHlHKBCz32HpS8t2Pzu-vw__QtnD9Cb
 );
-   async function checkSupabaseConnection() {
+
+async function checkSupabaseConnection() {
   const status = document.getElementById("connection-status");
 
-  status.textContent = "Checking connection...";
+  if (!status) return;
+
+  status.textContent = "Checking Supabase connection...";
 
   try {
-    const result = await Promise.race([
-      supabaseClient.from("clubs").select("id").limit(1),
-      new Promise((_, reject) =>
-        setTimeout(
-          () => reject(new Error("Connection timed out")),
-          10000
-        )
-      )
-    ]);
+    const { error } = await supabaseClient
+      .from("clubs")
+      .select("id")
+      .limit(1);
 
-    if (result.error) {
-      throw result.error;
+    if (error) {
+      status.textContent =
+        "Supabase reached. Database response: " + error.message;
+      status.style.color = "#b45309";
+    } else {
+      status.textContent = "Connected to Supabase!";
+      status.style.color = "#287a52";
     }
-
-    status.textContent = "Connected to Supabase!";
-    status.style.color = "#287a52";
-
   } catch (error) {
     status.textContent = "Connection issue: " + error.message;
     status.style.color = "#b45309";
@@ -1239,32 +1238,6 @@ const supabaseClient = window.supabase.createClient(
 }
 
 checkSupabaseConnection();
-
-    status.textContent = "Connected to Supabase!";
-    status.style.color = "#287a52";
-
-  } catch (error) {
-    status.textContent = "Connection issue: " + error.message;
-    status.style.color = "#b45309";
-  }
-}
-
-checkSupabaseConnection(); else {
-    status.textContent = "Connected to Supabase!";
-    status.style.color = "#287a52";
-  }
-}
-    supabaseClient
-  .from("clubs")
-  .select("id")
-  .limit(1)
-  .then(({ data, error }) => {
-    if (error) {
-      console.error("ClubKit connection test failed:", error.message);
-    } else {
-      console.log("ClubKit connected to Supabase!");
-    }
-  });
 </script>
 </body>
 </html>
