@@ -1200,7 +1200,6 @@ $("#downloadHandoff").addEventListener("click",() => {
 /* Initial setup */
 renderAll();
 updateClubBranding();
-  window.addEventListener("load", checkSupabaseConnection);
 </script>
   <script>
 const SUPABASE_URL = "https://utzifvcrbnezplknwadh.supabase.co";
@@ -1210,21 +1209,33 @@ const supabaseClient = window.supabase.createClient(
   https://utzifvcrbnezplknwadh.supabase.co/rest/v1/,
   sb_publishable_OHlHKBCz32HpS8t2Pzu-vw__QtnD9Cb
 );
-    async function checkSupabaseConnection() {
-      console.log("ClubKit connection test started");
+   async function checkSupabaseConnection() {
   const status = document.getElementById("connection-status");
 
   status.textContent = "Checking connection...";
 
-  const { error } = await supabaseClient
-    .from("clubs")
-    .select("id")
-    .limit(1);
+  try {
+    const result = await Promise.race([
+      supabaseClient.from("clubs").select("id").limit(1),
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Connection timed out")), 10000)
+      )
+    ]);
 
-  if (error) {
+    if (result.error) {
+      throw result.error;
+    }
+
+    status.textContent = "Connected to Supabase!";
+    status.style.color = "#287a52";
+
+  } catch (error) {
     status.textContent = "Connection issue: " + error.message;
     status.style.color = "#b45309";
-  } else {
+  }
+}
+
+checkSupabaseConnection(); else {
     status.textContent = "Connected to Supabase!";
     status.style.color = "#287a52";
   }
