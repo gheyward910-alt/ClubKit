@@ -1219,10 +1219,10 @@ async function checkSupabaseConnection() {
     }
 
     // Create the Supabase client for future app integration.
-    window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    );
+    const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
     // Check whether the Supabase Auth service is reachable.
     const response = await fetch(
