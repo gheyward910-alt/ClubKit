@@ -1342,8 +1342,7 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
 // Sign in.
 authForm.addEventListener("submit", async (event) => {
 event.preventDefault();
-showAuthMessage("The Sign In button is working!");
-
+showAuthMessage("Signing in...");
   const email = document.getElementById("auth-email").value.trim();
   const password = document.getElementById("auth-password").value;
 
