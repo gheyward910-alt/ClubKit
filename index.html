@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,282 +7,757 @@
 <meta name="theme-color" content="#f7eee9">
 <title>ClubKit | Organize your club</title>
 <style>
-:root{
- --cream:#fbf7f2;--paper:#fffdfa;--pink:#efd4d1;--pink2:#f6e6e2;
- --rose:#c98984;--brown:#60463d;--muted:#927d73;--line:#eaded6;
- --green:#71816c;--shadow:0 12px 35px rgba(96,70,61,.08);
+:root {
+  --cream:#fbf7f2; --paper:#fffdfa; --pink:#efd4d1;
+  --pink2:#f6e6e2; --rose:#c98984; --brown:#60463d;
+  --muted:#927d73; --line:#eaded6; --green:#71816c;
+  --shadow:0 12px 35px rgba(96,70,61,.08);
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--brown);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.app{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#f4e7e2;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:28px;flex-shrink:0}
-.brand{display:flex;align-items:center;gap:11px;padding:0 10px}
-.brand-mark{width:39px;height:39px;border-radius:13px;background:var(--brown);color:white;display:grid;place-items:center;font-family:Georgia,serif;font-size:22px}
-.brand strong{font-family:Georgia,serif;font-size:22px;letter-spacing:.4px}
-.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:2px}
-.nav-label{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#a58f84;padding:0 12px;margin-bottom:8px}
-nav{display:grid;gap:5px}
-.nav-btn{border:0;background:transparent;color:#806b61;padding:12px;border-radius:12px;text-align:left;display:flex;gap:12px;align-items:center;font-weight:600;font-size:13px}
-.nav-btn span{width:20px;text-align:center;font-size:16px}
-.nav-btn:hover,.nav-btn.active{background:#fffaf7;color:var(--brown);box-shadow:0 4px 14px rgba(96,70,61,.05)}
-.sidebar-note{margin-top:auto;background:#fff9f5;border:1px solid var(--line);padding:16px;border-radius:16px;font-size:12px;line-height:1.6;color:var(--muted)}
-.sidebar-note b{color:var(--brown);display:block;margin-bottom:4px}
-main{flex:1;min-width:0;padding:32px clamp(18px,4vw,52px) 60px;max-width:1500px;margin:0 auto;width:100%}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}
-.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--rose);font-weight:700}
-h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(29px,4vw,42px);margin:7px 0 5px}
-.subtitle{color:var(--muted);font-size:14px}
-.date-pill{background:var(--paper);border:1px solid var(--line);padding:11px 15px;border-radius:30px;font-size:12px;color:var(--muted);white-space:nowrap}
-.view{display:none}.view.active{display:block}
-.hero{background:linear-gradient(115deg,#f1d9d4,#f8eae4 65%,#f4e4d9);border-radius:22px;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px;overflow:hidden}
-.hero h2{font-family:Georgia,serif;font-size:28px;font-weight:500;margin:0 0 8px}
-.hero p{margin:0;color:#806b61;font-size:13px;line-height:1.6;max-width:480px}
-.hero-art{font-size:68px;opacity:.72;padding:0 20px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
-.stat,.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
-.stat{padding:18px}
-.stat-label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}
-.stat-value{font-family:Georgia,serif;font-size:30px;margin:9px 0 3px}
-.stat-foot{font-size:11px;color:var(--muted)}
-.content-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:17px}
-.panel{padding:21px;margin-bottom:17px}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
-.panel h3,.card h3{font-family:Georgia,serif;font-size:20px;font-weight:500;margin:0}
-.panel-head small{color:var(--muted);font-size:11px}
-.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--brown);color:white;font-weight:650;font-size:12px}
-.btn:hover{background:#78594d}
-.btn.light{background:var(--pink2);color:var(--brown)}
-.btn.outline{background:transparent;border:1px solid var(--line);color:var(--brown)}
-.btn.danger{background:#f7e7e4;color:#a45e57}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.list{display:grid;gap:9px}
-.item{display:flex;align-items:center;gap:11px;padding:12px;background:#fffaf7;border:1px solid #f0e6df;border-radius:12px}
-.item-main{min-width:0;flex:1}
-.item-title{font-size:13px;font-weight:650}
-.item-meta{font-size:11px;color:var(--muted);margin-top:4px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--rose);flex-shrink:0}
-.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px;background:#fffaf7;border-radius:12px}
-.small-action{border:0;background:transparent;color:var(--muted);font-size:17px;padding:4px}
-.progress{height:7px;background:#f0e6df;border-radius:20px;overflow:hidden;margin-top:9px}
-.progress span{display:block;height:100%;background:var(--rose);border-radius:20px}
-.page-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 18px;flex-wrap:wrap}
-.page-tools p{color:var(--muted);font-size:13px;margin:0}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{display:grid;gap:6px;margin-bottom:12px}
-.field label{font-size:11px;font-weight:700;color:#806b61}
-.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;background:#fffaf7;padding:11px 12px;color:var(--brown);outline:none;font-size:13px}
-.field textarea{min-height:110px;resize:vertical}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--rose);box-shadow:0 0 0 3px #efd4d155}
-.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
-.calendar-head{display:flex;align-items:center;gap:10px}
-.calendar-head strong{font-family:Georgia,serif;font-size:19px;font-weight:500;min-width:145px;text-align:center}
-.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
-.weekday{text-align:center;color:var(--muted);font-size:10px;text-transform:uppercase;padding:8px 0}
-.day{min-height:82px;background:#fffaf7;border:1px solid #f0e6df;border-radius:11px;padding:8px;font-size:12px}
-.day.muted{opacity:.4}.day.today{border:1.5px solid var(--rose);background:#fff5f2}
-.day-num{font-weight:700}.day-event{font-size:9px;background:var(--pink2);padding:4px 5px;border-radius:5px;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.badge{font-size:10px;border-radius:30px;padding:5px 8px;background:var(--pink2);color:#8d625d}
-.badge.done{background:#e8eee5;color:#64745f}
-.money{font-family:Georgia,serif;font-size:25px}
-.note-card{background:#fffaf7;border:1px solid #f0e6df;border-radius:12px;padding:14px}
-.note-card p{font-size:12px;color:var(--muted);white-space:pre-wrap;line-height:1.5}
-.footer{text-align:center;color:#ad9a90;font-size:10px;margin-top:35px;letter-spacing:.4px}
-.modal-backdrop{position:fixed;inset:0;background:#39282166;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
-.modal-backdrop.open{display:flex}
-.modal{background:var(--paper);border-radius:20px;padding:23px;width:min(480px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 70px #39282133}
-.modal h2{font-family:Georgia,serif;font-weight:500;margin:0 0 18px}
-.mobile-menu{display:none}
-@media(max-width:900px){.sidebar{width:205px}.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}
-@media(max-width:650px){
- .app{display:block}.sidebar{width:100%;padding:13px 14px;display:block;border-right:0;border-bottom:1px solid var(--line)}
- .brand{padding:0 3px}.sidebar nav{display:flex;overflow:auto;margin-top:13px;gap:5px}.nav-label,.sidebar-note{display:none}
- .nav-btn{white-space:nowrap;padding:9px 11px;font-size:11px}.nav-btn span{font-size:14px;width:auto}
- main{padding:23px 15px 45px}.topbar{align-items:flex-start}.date-pill{font-size:10px;padding:9px}
- .hero{padding:22px}.hero-art{font-size:42px;padding:0}.hero h2{font-size:24px}
- .stats{gap:9px}.stat{padding:14px}.stat-value{font-size:25px}
- .panel{padding:16px}.day{min-height:65px;padding:5px}.day-event{font-size:8px}
+* { box-sizing:border-box }
+body {
+  margin:0; background:var(--cream); color:var(--brown);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+button,input,textarea,select { font:inherit }
+button { cursor:pointer }
+.app { display:flex; min-height:100vh }
+.sidebar {
+  width:245px; background:#f4e7e2; border-right:1px solid var(--line);
+  padding:28px 18px; display:flex; flex-direction:column;
+  gap:28px; flex-shrink:0;
+}
+.brand { display:flex; align-items:center; gap:11px; padding:0 10px }
+.brand-mark {
+  width:39px; height:39px; border-radius:13px; background:var(--brown);
+  color:white; display:grid; place-items:center; font-family:Georgia,serif;
+  font-size:22px;
+}
+.brand strong { font-family:Georgia,serif; font-size:22px; letter-spacing:.4px }
+.brand small {
+  display:block; font-size:10px; letter-spacing:2px;
+  color:var(--muted); margin-top:2px;
+}
+.nav-label {
+  font-size:10px; letter-spacing:1.8px; text-transform:uppercase;
+  color:#a58f84; padding:0 12px; margin-bottom:8px;
+}
+nav { display:grid; gap:5px }
+.nav-btn {
+  border:0; background:transparent; color:#806b61; padding:12px;
+  border-radius:12px; text-align:left; display:flex; gap:12px;
+  align-items:center; font-weight:600; font-size:13px;
+}
+.nav-btn span { width:20px; text-align:center; font-size:16px }
+.nav-btn:hover,.nav-btn.active {
+  background:#fffaf7; color:var(--brown);
+  box-shadow:0 4px 14px rgba(96,70,61,.05);
+}
+.sidebar-note {
+  margin-top:auto; background:#fff9f5; border:1px solid var(--line);
+  padding:16px; border-radius:16px; font-size:12px;
+  line-height:1.6; color:var(--muted);
+}
+.sidebar-note b { color:var(--brown); display:block; margin-bottom:4px }
+main {
+  flex:1; min-width:0; padding:32px clamp(18px,4vw,52px) 60px;
+  max-width:1500px; margin:0 auto; width:100%;
+}
+.topbar {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:28px; gap:15px;
+}
+.eyebrow {
+  font-size:11px; text-transform:uppercase; letter-spacing:2px;
+  color:var(--rose); font-weight:700;
+}
+h1 {
+  font-family:Georgia,serif; font-weight:500;
+  font-size:clamp(29px,4vw,42px); margin:7px 0 5px;
+}
+.subtitle { color:var(--muted); font-size:14px }
+.date-pill {
+  background:var(--paper); border:1px solid var(--line);
+  padding:11px 15px; border-radius:30px; font-size:12px;
+  color:var(--muted); white-space:nowrap;
+}
+.view { display:none }
+.view.active { display:block }
+.hero {
+  background:linear-gradient(115deg,#f1d9d4,#f8eae4 65%,#f4e4d9);
+  border-radius:22px; padding:26px 30px; display:flex;
+  align-items:center; justify-content:space-between; gap:20px;
+  margin-bottom:22px; overflow:hidden;
+}
+.hero h2 {
+  font-family:Georgia,serif; font-size:28px;
+  font-weight:500; margin:0 0 8px;
+}
+.hero p {
+  margin:0; color:#806b61; font-size:13px;
+  line-height:1.6; max-width:480px;
+}
+.hero-art { font-size:68px; opacity:.72; padding:0 20px }
+.stats {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:14px; margin-bottom:22px;
+}
+.stat,.panel,.card {
+  background:var(--paper); border:1px solid var(--line);
+  border-radius:18px; box-shadow:var(--shadow);
+}
+.stat { padding:18px }
+.stat-label {
+  color:var(--muted); font-size:11px;
+  text-transform:uppercase; letter-spacing:1px;
+}
+.stat-value { font-family:Georgia,serif; font-size:30px; margin:9px 0 3px }
+.stat-foot { font-size:11px; color:var(--muted) }
+.content-grid {
+  display:grid; grid-template-columns:1.25fr .85fr; gap:17px;
+}
+.panel { padding:21px; margin-bottom:17px }
+.panel-head {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; margin-bottom:15px;
+}
+.panel h3,.card h3 {
+  font-family:Georgia,serif; font-size:20px;
+  font-weight:500; margin:0;
+}
+.panel-head small { color:var(--muted); font-size:11px }
+.btn {
+  border:0; border-radius:11px; padding:10px 14px;
+  background:var(--brown); color:white; font-weight:650; font-size:12px;
+}
+.btn:hover { background:#78594d }
+.btn.light { background:var(--pink2); color:var(--brown) }
+.btn.outline { background:transparent; border:1px solid var(--line); color:var(--brown) }
+.btn.danger { background:#f7e7e4; color:#a45e57 }
+.row { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.list { display:grid; gap:9px }
+.item {
+  display:flex; align-items:center; gap:11px; padding:12px;
+  background:#fffaf7; border:1px solid #f0e6df; border-radius:12px;
+}
+.item-main { min-width:0; flex:1 }
+.item-title { font-size:13px; font-weight:650 }
+.item-meta { font-size:11px; color:var(--muted); margin-top:4px }
+.dot { width:9px; height:9px; border-radius:50%; background:var(--rose); flex-shrink:0 }
+.empty {
+  padding:22px; text-align:center; color:var(--muted);
+  font-size:13px; background:#fffaf7; border-radius:12px;
+}
+.small-action {
+  border:0; background:transparent; color:var(--muted);
+  font-size:17px; padding:4px;
+}
+.page-tools {
+  display:flex; justify-content:space-between; align-items:center;
+  gap:12px; margin:10px 0 18px; flex-wrap:wrap;
+}
+.page-tools p { color:var(--muted); font-size:13px; margin:0 }
+.form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.field { display:grid; gap:6px; margin-bottom:12px }
+.field label { font-size:11px; font-weight:700; color:#806b61 }
+.field input,.field textarea,.field select {
+  width:100%; border:1px solid var(--line); border-radius:10px;
+  background:#fffaf7; padding:11px 12px; color:var(--brown); outline:none;
+  font-size:13px;
+}
+.field textarea { min-height:110px; resize:vertical }
+.field input:focus,.field textarea:focus,.field select:focus {
+  border-color:var(--rose); box-shadow:0 0 0 3px #efd4d155;
+}
+.form-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:6px }
+.calendar-head { display:flex; align-items:center; gap:10px }
+.calendar-head strong {
+  font-family:Georgia,serif; font-size:19px; font-weight:500;
+  min-width:145px; text-align:center;
+}
+.calendar { display:grid; grid-template-columns:repeat(7,1fr); gap:7px }
+.weekday {
+  text-align:center; color:var(--muted); font-size:10px;
+  text-transform:uppercase; padding:8px 0;
+}
+.day {
+  min-height:82px; background:#fffaf7; border:1px solid #f0e6df;
+  border-radius:11px; padding:8px; font-size:12px;
+}
+.day.muted { opacity:.4 }
+.day.today { border:1.5px solid var(--rose); background:#fff5f2 }
+.day-num { font-weight:700 }
+.day-event {
+  font-size:9px; background:var(--pink2); padding:4px 5px;
+  border-radius:5px; margin-top:5px; overflow:hidden;
+  text-overflow:ellipsis; white-space:nowrap;
+}
+.badge { font-size:10px; border-radius:30px; padding:5px 8px; background:var(--pink2); color:#8d625d }
+.badge.done { background:#e8eee5; color:#64745f }
+.money { font-family:Georgia,serif; font-size:25px }
+.note-card { background:#fffaf7; border:1px solid #f0e6df; border-radius:12px; padding:14px }
+.note-card p { font-size:12px; color:var(--muted); white-space:pre-wrap; line-height:1.5 }
+.footer { text-align:center; color:#ad9a90; font-size:10px; margin-top:35px; letter-spacing:.4px }
+.modal-backdrop {
+  position:fixed; inset:0; background:#39282166; display:none;
+  align-items:center; justify-content:center; padding:18px; z-index:10;
+}
+.modal-backdrop.open { display:flex }
+.modal {
+  background:var(--paper); border-radius:20px; padding:23px;
+  width:min(480px,100%); max-height:90vh; overflow:auto;
+  box-shadow:0 20px 70px #39282133;
+}
+.modal h2 { font-family:Georgia,serif; font-weight:500; margin:0 0 18px }
+@media(max-width:900px) {
+  .sidebar { width:205px }
+  .stats { grid-template-columns:repeat(2,1fr) }
+  .content-grid { grid-template-columns:1fr }
+}
+@media(max-width:650px) {
+  .app { display:block }
+  .sidebar {
+    width:100%; padding:13px 14px; display:block;
+    border-right:0; border-bottom:1px solid var(--line);
+  }
+  .brand { padding:0 3px }
+  .sidebar nav { display:flex; overflow:auto; margin-top:13px; gap:5px }
+  .nav-label,.sidebar-note { display:none }
+  .nav-btn { white-space:nowrap; padding:9px 11px; font-size:11px }
+  .nav-btn span { font-size:14px; width:auto }
+  main { padding:23px 15px 45px }
+  .topbar { align-items:flex-start }
+  .date-pill { font-size:10px; padding:9px }
+  .hero { padding:22px }
+  .hero-art { font-size:42px; padding:0 }
+  .hero h2 { font-size:24px }
+  .stats { gap:9px }
+  .stat { padding:14px }
+  .stat-value { font-size:25px }
+  .panel { padding:16px }
+  .day { min-height:65px; padding:5px }
+  .day-event { font-size:8px }
 }
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
- <div class="brand"><div class="brand-mark">C</div><div><strong>ClubKit</strong><small>ORGANIZE YOUR CLUB</small></div></div>
- <div>
-  <div class="nav-label">Workspace</div>
-  <nav id="navigation">
-   <button class="nav-btn active" data-view="dashboard"><span>⌂</span>Dashboard</button>
-   <button class="nav-btn" data-view="calendar"><span>▦</span>Calendar</button>
-   <button class="nav-btn" data-view="tasks"><span>✓</span>Tasks</button>
-   <button class="nav-btn" data-view="events"><span>✧</span>Event planner</button>
-   <button class="nav-btn" data-view="meetings"><span>▤</span>Meeting notes</button>
-   <button class="nav-btn" data-view="budget"><span>＄</span>Budget tracker</button>
-   <button class="nav-btn" data-view="handoff"><span>⇢</span>Officer handoff</button>
-  </nav>
- </div>
- <div class="sidebar-note"><b>A little more organized.</b>Keep your club's plans, tasks, and ideas in one calm place. This demo saves data in this browser only.</div>
+  <div class="brand">
+    <div class="brand-mark">C</div>
+    <div><strong>ClubKit</strong><small>ORGANIZE YOUR CLUB</small></div>
+  </div>
+  <div>
+    <div class="nav-label">Workspace</div>
+    <nav id="navigation">
+      <button class="nav-btn active" type="button" data-view="dashboard"><span>⌂</span>Dashboard</button>
+      <button class="nav-btn" type="button" data-view="calendar"><span>▦</span>Calendar</button>
+      <button class="nav-btn" type="button" data-view="tasks"><span>✓</span>Tasks</button>
+      <button class="nav-btn" type="button" data-view="events"><span>✧</span>Event planner</button>
+      <button class="nav-btn" type="button" data-view="meetings"><span>▤</span>Meeting notes</button>
+      <button class="nav-btn" type="button" data-view="budget"><span>＄</span>Budget tracker</button>
+      <button class="nav-btn" type="button" data-view="handoff"><span>⇢</span>Officer handoff</button>
+    </nav>
+  </div>
+  <div class="sidebar-note"><b>A little more organized.</b>Keep your club's plans, tasks, and ideas in one calm place. This demo saves data in this browser only.</div>
 </aside>
-<main>
- <header class="topbar">
-  <div><div class="eyebrow">Your club workspace</div><h1 id="pageTitle">Welcome to ClubKit</h1><div class="subtitle" id="pageSubtitle">A clearer view of everything your club has going on.</div></div>
-  <div class="date-pill" id="todayLabel"></div>
- </header>
 
- <section class="view active" id="view-dashboard">
-  <div class="hero"><div><div class="eyebrow">MAKE THINGS HAPPEN</div><h2>Big plans start here.</h2><p>Keep your club's events, responsibilities, and ideas together. One organized space, fewer things to forget.</p></div><div class="hero-art">✿</div></div>
+<main>
+<header class="topbar">
+  <div>
+    <div class="eyebrow">Your club workspace</div>
+    <h1 id="pageTitle">Welcome to ClubKit</h1>
+    <div class="subtitle" id="pageSubtitle">A clearer view of everything your club has going on.</div>
+  </div>
+  <div class="date-pill" id="todayLabel"></div>
+</header>
+
+<section class="view active" id="view-dashboard">
+  <div class="hero">
+    <div><div class="eyebrow">MAKE THINGS HAPPEN</div><h2>Big plans start here.</h2>
+    <p>Keep your club's events, responsibilities, and ideas together. One organized space, fewer things to forget.</p></div>
+    <div class="hero-art">✿</div>
+  </div>
   <div class="stats">
-   <div class="stat"><div class="stat-label">Open tasks</div><div class="stat-value" id="statTasks">0</div><div class="stat-foot">Things still to do</div></div>
-   <div class="stat"><div class="stat-label">Upcoming events</div><div class="stat-value" id="statEvents">0</div><div class="stat-foot">On your club calendar</div></div>
-   <div class="stat"><div class="stat-label">Meeting notes</div><div class="stat-value" id="statMeetings">0</div><div class="stat-foot">Saved in this workspace</div></div>
-   <div class="stat"><div class="stat-label">Budget balance</div><div class="stat-value" id="statBalance">$0</div><div class="stat-foot">Based on entries below</div></div>
+    <div class="stat"><div class="stat-label">Open tasks</div><div class="stat-value" id="statTasks">0</div><div class="stat-foot">Things still to do</div></div>
+    <div class="stat"><div class="stat-label">Upcoming events</div><div class="stat-value" id="statEvents">0</div><div class="stat-foot">On your club calendar</div></div>
+    <div class="stat"><div class="stat-label">Meeting notes</div><div class="stat-value" id="statMeetings">0</div><div class="stat-foot">Saved in this workspace</div></div>
+    <div class="stat"><div class="stat-label">Budget balance</div><div class="stat-value" id="statBalance">$0</div><div class="stat-foot">Based on entries below</div></div>
   </div>
   <div class="content-grid">
-   <div class="panel"><div class="panel-head"><h3>Upcoming events</h3><button class="btn light" data-go="events">View all</button></div><div class="list" id="dashEvents"></div></div>
-   <div class="panel"><div class="panel-head"><h3>Task focus</h3><button class="btn light" data-go="tasks">View tasks</button></div><div class="list" id="dashTasks"></div></div>
+    <div class="panel"><div class="panel-head"><h3>Upcoming events</h3><button class="btn light" type="button" data-go="events">View all</button></div><div class="list" id="dashEvents"></div></div>
+    <div class="panel"><div class="panel-head"><h3>Task focus</h3><button class="btn light" type="button" data-go="tasks">View tasks</button></div><div class="list" id="dashTasks"></div></div>
   </div>
-  <div class="panel"><div class="panel-head"><h3>Quick start</h3><small>Choose what you want to organize</small></div><div class="row" style="flex-wrap:wrap;justify-content:flex-start"><button class="btn" data-action="add-task">＋ Add a task</button><button class="btn light" data-action="add-event">＋ Plan an event</button><button class="btn outline" data-action="add-meeting">＋ Meeting notes</button></div></div>
- </section>
+  <div class="panel">
+    <div class="panel-head"><h3>Quick start</h3><small>Choose what you want to organize</small></div>
+    <div class="row" style="flex-wrap:wrap;justify-content:flex-start">
+      <button class="btn" type="button" data-action="add-task">＋ Add a task</button>
+      <button class="btn light" type="button" data-action="add-event">＋ Plan an event</button>
+      <button class="btn outline" type="button" data-action="add-meeting">＋ Meeting notes</button>
+    </div>
+  </div>
+</section>
 
- <section class="view" id="view-calendar">
-  <div class="page-tools"><p>See your club's dates and deadlines at a glance.</p><div class="calendar-head"><button class="btn outline" id="prevMonth">‹</button><strong id="monthLabel"></strong><button class="btn outline" id="nextMonth">›</button><button class="btn" data-action="add-event">＋ Event</button></div></div>
+<section class="view" id="view-calendar">
+  <div class="page-tools"><p>See your club's dates and deadlines at a glance.</p>
+    <div class="calendar-head">
+      <button class="btn outline" type="button" id="prevMonth">‹</button>
+      <strong id="monthLabel"></strong>
+      <button class="btn outline" type="button" id="nextMonth">›</button>
+      <button class="btn" type="button" data-action="add-event">＋ Event</button>
+    </div>
+  </div>
   <div class="panel"><div class="calendar" id="calendarGrid"></div></div>
   <div class="panel"><div class="panel-head"><h3>All scheduled events</h3></div><div class="list" id="calendarEvents"></div></div>
- </section>
+</section>
 
- <section class="view" id="view-tasks">
-  <div class="page-tools"><p>Break big plans into manageable next steps.</p><button class="btn" data-action="add-task">＋ Add task</button></div>
+<section class="view" id="view-tasks">
+  <div class="page-tools"><p>Break big plans into manageable next steps.</p><button class="btn" type="button" data-action="add-task">＋ Add task</button></div>
   <div class="panel"><div class="panel-head"><h3>Your task list</h3><small id="taskCount"></small></div><div class="list" id="taskList"></div></div>
- </section>
+</section>
 
- <section class="view" id="view-events">
-  <div class="page-tools"><p>Plan fundraisers, performances, meetings, and club activities.</p><button class="btn" data-action="add-event">＋ Plan event</button></div>
+<section class="view" id="view-events">
+  <div class="page-tools"><p>Plan fundraisers, performances, meetings, and club activities.</p><button class="btn" type="button" data-action="add-event">＋ Plan event</button></div>
   <div class="panel"><div class="panel-head"><h3>Event planner</h3><small>Saved events</small></div><div class="list" id="eventList"></div></div>
- </section>
+</section>
 
- <section class="view" id="view-meetings">
-  <div class="page-tools"><p>Keep agendas, decisions, and follow-up notes together.</p><button class="btn" data-action="add-meeting">＋ New notes</button></div>
+<section class="view" id="view-meetings">
+  <div class="page-tools"><p>Keep agendas, decisions, and follow-up notes together.</p><button class="btn" type="button" data-action="add-meeting">＋ New notes</button></div>
   <div class="panel"><div class="panel-head"><h3>Meeting notebook</h3></div><div class="list" id="meetingList"></div></div>
- </section>
+</section>
 
- <section class="view" id="view-budget">
-  <div class="page-tools"><p>Track planned club income and expenses. No payments are processed here.</p><button class="btn" data-action="add-budget">＋ Add entry</button></div>
+<section class="view" id="view-budget">
+  <div class="page-tools"><p>Track planned club income and expenses. No payments are processed here.</p><button class="btn" type="button" data-action="add-budget">＋ Add entry</button></div>
   <div class="stats" style="grid-template-columns:repeat(3,1fr)">
-   <div class="stat"><div class="stat-label">Income</div><div class="money" id="budgetIncome">$0.00</div></div>
-   <div class="stat"><div class="stat-label">Expenses</div><div class="money" id="budgetExpenses">$0.00</div></div>
-   <div class="stat"><div class="stat-label">Balance</div><div class="money" id="budgetBalance">$0.00</div></div>
+    <div class="stat"><div class="stat-label">Income</div><div class="money" id="budgetIncome">$0.00</div></div>
+    <div class="stat"><div class="stat-label">Expenses</div><div class="money" id="budgetExpenses">$0.00</div></div>
+    <div class="stat"><div class="stat-label">Balance</div><div class="money" id="budgetBalance">$0.00</div></div>
   </div>
   <div class="panel"><div class="panel-head"><h3>Budget entries</h3></div><div class="list" id="budgetList"></div></div>
- </section>
+</section>
 
- <section class="view" id="view-handoff">
-  <div class="page-tools"><p>Make it easier for the next team to continue the work.</p><button class="btn" id="downloadHandoff">↓ Download handoff</button></div>
-  <div class="hero"><div><div class="eyebrow">LEADERSHIP TRANSITION</div><h2>Leave the club in good hands.</h2><p>Bring together upcoming events, unfinished tasks, budget notes, and meeting records in one handoff summary.</p></div><div class="hero-art">♡</div></div>
+<section class="view" id="view-handoff">
+  <div class="page-tools"><p>Make it easier for the next team to continue the work.</p><button class="btn" type="button" id="downloadHandoff">↓ Download handoff</button></div>
+  <div class="hero"><div><div class="eyebrow">LEADERSHIP TRANSITION</div><h2>Leave the club in good hands.</h2>
+    <p>Bring together upcoming events, unfinished tasks, budget notes, and meeting records in one handoff summary.</p></div><div class="hero-art">♡</div></div>
   <div class="content-grid">
-   <div class="panel"><div class="panel-head"><h3>Upcoming events</h3></div><div class="list" id="handoffEvents"></div></div>
-   <div class="panel"><div class="panel-head"><h3>Open tasks</h3></div><div class="list" id="handoffTasks"></div></div>
+    <div class="panel"><div class="panel-head"><h3>Upcoming events</h3></div><div class="list" id="handoffEvents"></div></div>
+    <div class="panel"><div class="panel-head"><h3>Open tasks</h3></div><div class="list" id="handoffTasks"></div></div>
   </div>
-  <div class="panel"><div class="panel-head"><h3>Handoff notes</h3></div><div class="field"><label>Helpful information for the next officers</label><textarea id="handoffNotes" placeholder="Write recurring steps, helpful reminders, and where club resources are kept. Do not include passwords or private student information."></textarea></div><button class="btn" id="saveHandoff">Save notes</button><span id="handoffSaved" class="item-meta" style="margin-left:10px"></span></div>
- </section>
- <div class="footer">CLUBKIT · ORGANIZE YOUR CLUB. MAKE THINGS HAPPEN.</div>
+  <div class="panel"><div class="panel-head"><h3>Handoff notes</h3></div>
+    <div class="field"><label>Helpful information for the next officers</label>
+      <textarea id="handoffNotes" placeholder="Write recurring steps, helpful reminders, and where club resources are kept. Do not include passwords or private student information."></textarea>
+    </div>
+    <button class="btn" type="button" id="saveHandoff">Save notes</button>
+    <span id="handoffSaved" class="item-meta" style="margin-left:10px"></span>
+  </div>
+</section>
+
+<div class="footer">CLUBKIT · ORGANIZE YOUR CLUB. MAKE THINGS HAPPEN.</div>
 </main>
 </div>
 
-<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="row"><h2 id="modalTitle">Add item</h2><button class="small-action" id="closeModal" aria-label="Close">✕</button></div><form id="modalForm"></form></div></div>
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="row"><h2 id="modalTitle">Add item</h2><button class="small-action" type="button" id="closeModal" aria-label="Close">✕</button></div>
+    <form id="modalForm"></form>
+  </div>
+</div>
 
 <script>
-const $=s=>document.querySelector(s);
-const read=(key, fallback)=>{try{return JSON.parse(localStorage.getItem('clubkit_'+key))??fallback}catch{return fallback}};
-const state={
- tasks:read('tasks',[]),events:read('events',[]),meetings:read('meetings',[]),
- budget:read('budget',[]),handoff:read('handoff','')
+"use strict";
+
+const $ = selector => document.querySelector(selector);
+
+const read = (key,fallback) => {
+  try {
+    return JSON.parse(localStorage.getItem("clubkit_"+key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
 };
-let monthCursor=new Date();monthCursor.setDate(1);
-const save=key=>localStorage.setItem('clubkit_'+key,JSON.stringify(state[key]));
-const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n||0);
-const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dateFmt=s=>{if(!s)return 'No date';const d=new Date(s+'T12:00:00');return d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})};
-const today=new Date();$('#todayLabel').textContent=today.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
-const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const openTasks=()=>state.tasks.filter(t=>!t.done);
-const upcoming=()=>state.events.filter(e=>e.date>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.date.localeCompare(b.date));
-function empty(msg){return `<div class="empty">${msg}</div>`}
-function item(title,meta,extra=''){return `<div class="item"><span class="dot"></span><div class="item-main"><div class="item-title">${safe(title)}</div><div class="item-meta">${safe(meta)}</div></div>${extra}</div>`}
-function renderDashboard(){
- $('#statTasks').textContent=openTasks().length;$('#statEvents').textContent=upcoming().length;
- $('#statMeetings').textContent=state.meetings.length;
- const bal=state.budget.reduce((a,b)=>a+(b.type==='income'?b.amount:-b.amount),0);$('#statBalance').textContent=money(bal);
- $('#dashEvents').innerHTML=upcoming().slice(0,4).map(e=>item(e.title,`${dateFmt(e.date)}${e.time?' · '+e.time:''}`)).join('')||empty('No events yet. Add your first club event.');
- $('#dashTasks').innerHTML=openTasks().slice(0,4).map(t=>item(t.title,`${t.due?'Due '+dateFmt(t.due):'No due date'} · ${t.priority||'Normal'} priority`)).join('')||empty('No open tasks. You're all caught up!');
-}
-function renderTasks(){
- $('#taskCount').textContent=`${openTasks().length} open · ${state.tasks.length-openTasks().length} completed`;
- $('#taskList').innerHTML=state.tasks.length?state.tasks.sort((a,b)=>(a.done-b.done)).map(t=>`<div class="item"><input type="checkbox" data-toggle-task="${t.id}" ${t.done?'checked':''} aria-label="Complete task"><div class="item-main"><div class="item-title" style="${t.done?'text-decoration:line-through;color:#a99a91':''}">${safe(t.title)}</div><div class="item-meta">${t.due?'Due '+dateFmt(t.due):'No due date'} · ${safe(t.priority||'Normal')} priority</div></div><button class="small-action" data-delete="tasks" data-id="${t.id}" aria-label="Delete task">×</button></div>`).join(''):empty('No tasks yet. Add one to get started.');
-}
-function renderEvents(){
- const list=state.events.slice().sort((a,b)=>a.date.localeCompare(b.date));
- $('#eventList').innerHTML=list.length?list.map(e=>item(e.title,`${dateFmt(e.date)}${e.time?' · '+e.time:''}${e.location?' · '+e.location:''}`,`<button class="small-action" data-delete="events" data-id="${e.id}" aria-label="Delete event">×</button>`)).join(''):empty('No events planned yet.');
- $('#calendarEvents').innerHTML=list.length?list.map(e=>item(e.title,`${dateFmt(e.date)}${e.time?' · '+e.time:''}`)).join(''):empty('Your calendar is waiting for its first event.');
-}
-function renderCalendar(){
- const y=monthCursor.getFullYear(),m=monthCursor.getMonth();$('#monthLabel').textContent=monthCursor.toLocaleDateString(undefined,{month:'long',year:'numeric'});
- const first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();
- const cells=[];for(let i=0;i<42;i++){let d,cm=y,mm=m,muted=false;if(i<start){d=prevDays-start+i+1;mm=m-1;muted=true}else if(i>=start+days){d=i-start-days+1;mm=m+1;muted=true}else d=i-start+1;
- const dt=new Date(cm,mm,d),key=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
- const ev=state.events.filter(e=>e.date===key);const isToday=key===new Date().toISOString().slice(0,10);
- cells.push(`<div class="day ${muted?'muted':''} ${isToday?'today':''}"><div class="day-num">${d}</div>${ev.slice(0,2).map(e=>`<div class="day-event" title="${safe(e.title)}">${safe(e.title)}</div>`).join('')}${ev.length>2?`<div class="item-meta">+${ev.length-2} more</div>`:''}</div>`)}
- $('#calendarGrid').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="weekday">${x}</div>`).join('')+cells.join('');
-}
-function renderMeetings(){
- $('#meetingList').innerHTML=state.meetings.length?state.meetings.slice().reverse().map(n=>`<div class="note-card"><div class="row"><div class="item-title">${safe(n.title)}</div><button class="small-action" data-delete="meetings" data-id="${n.id}">×</button></div><div class="item-meta">${dateFmt(n.date)}</div><p>${safe(n.notes)}</p></div>`).join(''):empty('No meeting notes saved yet.');
-}
-function renderBudget(){
- const inc=state.budget.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0),exp=state.budget.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0);
- $('#budgetIncome').textContent=money(inc);$('#budgetExpenses').textContent=money(exp);$('#budgetBalance').textContent=money(inc-exp);
- $('#budgetList').innerHTML=state.budget.length?state.budget.slice().reverse().map(x=>item(x.title,`${dateFmt(x.date)} · ${x.type==='income'?'Income':'Expense'}`,`<strong style="color:${x.type==='income'?'#71816c':'#a45e57'}">${x.type==='income'?'+':'−'}${money(x.amount)}</strong> <button class="small-action" data-delete="budget" data-id="${x.id}">×</button>`)).join(''):empty('No budget entries yet. Add an income or expense to begin.');
-}
-function renderHandoff(){
- $('#handoffEvents').innerHTML=upcoming().slice(0,6).map(e=>item(e.title,dateFmt(e.date))).join('')||empty('No upcoming events.');
- $('#handoffTasks').innerHTML=openTasks().slice(0,6).map(t=>item(t.title,t.due?'Due '+dateFmt(t.due):'No due date')).join('')||empty('No open tasks.');
- $('#handoffNotes').value=state.handoff;
-}
-function renderAll(){renderDashboard();renderTasks();renderEvents();renderCalendar();renderMeetings();renderBudget();renderHandoff()}
-const titles={dashboard:['Welcome to ClubKit',"A clearer view of everything your club has going on."],calendar:['Club calendar','Keep meetings, events, and deadlines in view.'],tasks:['Tasks & to-dos','Turn plans into clear next steps.'],events:['Event planner','Give every club activity a plan.'],meetings:['Meeting notebook','Keep decisions and follow-ups together.'],budget:['Budget tracker','Keep an eye on planned club funds.'],handoff:['Officer handoff','Help the next leadership team pick up where you left off.']};
-function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('#pageTitle').textContent=titles[name][0];$('#pageSubtitle').textContent=titles[name][1];if(name==='handoff')renderHandoff();window.scrollTo({top:0,behavior:'smooth'})}
-$('#navigation').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)showView(b.dataset.view)});
-document.addEventListener('click',e=>{
- const go=e.target.closest('[data-go]');if(go)showView(go.dataset.go);
- const action=e.target.closest('[data-action]');if(action)openModal(action.dataset.action);
- const del=e.target.closest('[data-delete]');if(del){const k=del.dataset.delete;state[k]=state[k].filter(x=>x.id!==del.dataset.id);save(k);renderAll()}
+
+const state = {
+  tasks:read("tasks",[]),
+  events:read("events",[]),
+  meetings:read("meetings",[]),
+  budget:read("budget",[]),
+  handoff:read("handoff","")
+};
+
+let monthCursor = new Date();
+monthCursor.setDate(1);
+
+const save = key => localStorage.setItem("clubkit_"+key,JSON.stringify(state[key]));
+const money = n => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n||0);
+
+const safe = s => String(s ?? "").replace(/[&<>"']/g,c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+const dateFmt = s => {
+  if (!s) return "No date";
+  const d = new Date(s+"T12:00:00");
+  return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+};
+
+const today = new Date();
+$("#todayLabel").textContent = today.toLocaleDateString(undefined,{
+  weekday:"short",month:"short",day:"numeric"
 });
-document.addEventListener('change',e=>{if(e.target.matches('[data-toggle-task]')){const t=state.tasks.find(x=>x.id===e.target.dataset.toggleTask);if(t){t.done=e.target.checked;save('tasks');renderAll()}}});
-$('#prevMonth').onclick=()=>{monthCursor.setMonth(monthCursor.getMonth()-1);renderCalendar()};
-$('#nextMonth').onclick=()=>{monthCursor.setMonth(monthCursor.getMonth()+1);renderCalendar()};
-$('#closeModal').onclick=closeModal;$('#modalBackdrop').addEventListener('click',e=>{if(e.target===$('#modalBackdrop'))closeModal()});
-function closeModal(){$('#modalBackdrop').classList.remove('open')}
-function field(label,name,type='text',placeholder='',required=true){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" placeholder="${placeholder}" ${required?'required':''}></div>`}
-function openModal(type){
- const configs={
- 'add-task':{title:'Add a task',fields:field('Task name','title','text','What needs to get done?')+`<div class="form-grid">${field('Due date','due','date', '',false)}<div class="field"><label>Priority</label><select name="priority"><option>Normal</option><option>High</option><option>Low</option></select></div></div>`,submit:'Save task'},
- 'add-event':{title:'Plan an event',fields:field('Event name','title','text','Club meeting, fundraiser, performance...')+`<div class="form-grid">${field('Date','date','date')}${field('Time','time','time','',false)}</div>`+field('Location or link','location','text','Optional',false),submit:'Save event'},
- 'add-meeting':{title:'New meeting notes',fields:field('Meeting title','title','text','Weekly club meeting')+field('Date','date','date')+`<div class="field"><label>Agenda, decisions, and follow-ups</label><textarea name="notes" placeholder="Topics discussed, decisions made, and next steps..."></textarea></div>`,submit:'Save notes'},
- 'add-budget':{title:'Add budget entry',fields:field('Description','title','text','e.g. Bake sale supplies')+`<div class="form-grid"><div class="field"><label>Type</label><select name="type"><option value="income">Income</option><option value="expense">Expense</option></select></div>${field('Amount ($)','amount','number','0.00')}</div>`+field('Date','date','date'),submit:'Save entry'}
- };
- const c=configs[type];if(!c)return;$('#modalTitle').textContent=c.title;$('#modalForm').innerHTML=c.fields+`<div class="form-actions"><button type="button" class="btn outline" id="cancelModal">Cancel</button><button class="btn" type="submit">${c.submit}</button></div>`;
- $('#modalBackdrop').classList.add('open');$('#cancelModal').onclick=closeModal;
- $('#modalForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),v=Object.fromEntries(f.entries());if(type==='add-task')state.tasks.push({id:id(),title:v.title,due:v.due,priority:v.priority,done:false});
- if(type==='add-event')state.events.push({id:id(),title:v.title,date:v.date,time:v.time,location:v.location});
- if(type==='add-meeting')state.meetings.push({id:id(),title:v.title,date:v.date,notes:v.notes});
- if(type==='add-budget'){const amount=Number(v.amount);if(!Number.isFinite(amount)||amount<0){alert('Enter a valid amount.');return}state.budget.push({id:id(),title:v.title,date:v.date,type:v.type,amount})}
- const key={'add-task':'tasks','add-event':'events','add-meeting':'meetings','add-budget':'budget'}[type];save(key);closeModal();renderAll()};
+
+const id = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const openTasks = () => state.tasks.filter(t => !t.done);
+const upcoming = () => state.events
+  .filter(e => e.date >= new Date().toISOString().slice(0,10))
+  .sort((a,b) => a.date.localeCompare(b.date));
+
+function empty(msg) {
+  return `<div class="empty">${msg}</div>`;
 }
-document.querySelectorAll('[data-action]').forEach(()=>{});
-$('#saveHandoff').onclick=()=>{state.handoff=$('#handoffNotes').value;save('handoff');$('#handoffSaved').textContent='Saved in this browser.'};
-$('#downloadHandoff').onclick=()=>{
- const lines=['CLUBKIT — OFFICER HANDOFF','Generated: '+new Date().toLocaleDateString(),'','UPCOMING EVENTS',...upcoming().map(e=>`- ${e.title} — ${dateFmt(e.date)} ${e.time||''}`),'','OPEN TASKS',...openTasks().map(t=>`- ${t.title} — ${t.due?dateFmt(t.due):'No due date'}`),'','BUDGET ENTRIES',...state.budget.map(x=>`- ${x.title}: ${x.type} ${money(x.amount)} (${dateFmt(x.date)})`),'','MEETING NOTES',...state.meetings.map(n=>`${n.title} — ${dateFmt(n.date)}\n${n.notes}`),'','HANDOFF NOTES',state.handoff,'','Reminder: Do not include passwords or private student information.'];
- const blob=new Blob([lines.join('\n')],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='clubkit-officer-handoff.txt';a.click();URL.revokeObjectURL(url);
+
+function item(title,meta,extra="") {
+  return `<div class="item"><span class="dot"></span>
+    <div class="item-main"><div class="item-title">${safe(title)}</div>
+    <div class="item-meta">${safe(meta)}</div></div>${extra}</div>`;
+}
+
+function renderDashboard() {
+  $("#statTasks").textContent = openTasks().length;
+  $("#statEvents").textContent = upcoming().length;
+  $("#statMeetings").textContent = state.meetings.length;
+
+  const bal = state.budget.reduce((a,b) => a+(b.type==="income"?b.amount:-b.amount),0);
+  $("#statBalance").textContent = money(bal);
+
+  $("#dashEvents").innerHTML = upcoming().slice(0,4)
+    .map(e => item(e.title,`${dateFmt(e.date)}${e.time?" · "+e.time:""}`))
+    .join("") || empty("No events yet. Add your first club event.");
+
+  $("#dashTasks").innerHTML = openTasks().slice(0,4)
+    .map(t => item(t.title,`${t.due?"Due "+dateFmt(t.due):"No due date"} · ${t.priority||"Normal"} priority`))
+    .join("") || empty("No open tasks. You're all caught up!");
+}
+
+function renderTasks() {
+  $("#taskCount").textContent = `${openTasks().length} open · ${state.tasks.length-openTasks().length} completed`;
+
+  $("#taskList").innerHTML = state.tasks.slice().sort((a,b) => Number(a.done)-Number(b.done))
+    .map(t => `<div class="item">
+      <input type="checkbox" data-toggle-task="${t.id}" ${t.done?"checked":""} aria-label="Complete task">
+      <div class="item-main">
+        <div class="item-title" style="${t.done?"text-decoration:line-through;color:#a99a91":""}">${safe(t.title)}</div>
+        <div class="item-meta">${t.due?"Due "+dateFmt(t.due):"No due date"} · ${safe(t.priority||"Normal")} priority</div>
+      </div>
+      <button class="small-action" type="button" data-delete="tasks" data-id="${t.id}" aria-label="Delete task">×</button>
+    </div>`).join("") || empty("No tasks yet. Add one to get started.");
+}
+
+function renderEvents() {
+  const list = state.events.slice().sort((a,b) => a.date.localeCompare(b.date));
+
+  $("#eventList").innerHTML = list.map(e =>
+    item(e.title,`${dateFmt(e.date)}${e.time?" · "+e.time:""}${e.location?" · "+e.location:""}`,
+    `<button class="small-action" type="button" data-delete="events" data-id="${e.id}" aria-label="Delete event">×</button>`)
+  ).join("") || empty("No events planned yet.");
+
+  $("#calendarEvents").innerHTML = list.map(e =>
+    item(e.title,`${dateFmt(e.date)}${e.time?" · "+e.time:""}`)
+  ).join("") || empty("Your calendar is waiting for its first event.");
+}
+
+function renderCalendar() {
+  const y = monthCursor.getFullYear(),m = monthCursor.getMonth();
+  $("#monthLabel").textContent = monthCursor.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+
+  const first = new Date(y,m,1);
+  const start = (first.getDay()+6)%7;
+  const days = new Date(y,m+1,0).getDate();
+  const prevDays = new Date(y,m,0).getDate();
+  const cells = [];
+
+  for (let i=0;i<42;i++) {
+    let d,cm=y,mm=m,muted=false;
+
+    if (i<start) { d=prevDays-start+i+1; mm=m-1; muted=true; }
+    else if (i>=start+days) { d=i-start-days+1; mm=m+1; muted=true; }
+    else d=i-start+1;
+
+    const dt = new Date(cm,mm,d);
+    const key = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+    const ev = state.events.filter(e => e.date===key);
+    const isToday = key===new Date().toISOString().slice(0,10);
+
+    cells.push(`<div class="day ${muted?"muted":""} ${isToday?"today":""}">
+      <div class="day-num">${d}</div>
+      ${ev.slice(0,2).map(e => `<div class="day-event" title="${safe(e.title)}">${safe(e.title)}</div>`).join("")}
+      ${ev.length>2?`<div class="item-meta">+${ev.length-2} more</div>`:""}
+    </div>`);
+  }
+
+  $("#calendarGrid").innerHTML =
+    ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x => `<div class="weekday">${x}</div>`).join("")+cells.join("");
+}
+
+function renderMeetings() {
+  $("#meetingList").innerHTML = state.meetings.slice().reverse().map(n =>
+    `<div class="note-card">
+      <div class="row"><div class="item-title">${safe(n.title)}</div>
+      <button class="small-action" type="button" data-delete="meetings" data-id="${n.id}">×</button></div>
+      <div class="item-meta">${dateFmt(n.date)}</div><p>${safe(n.notes)}</p>
+    </div>`
+  ).join("") || empty("No meeting notes saved yet.");
+}
+
+function renderBudget() {
+  const inc = state.budget.filter(x => x.type==="income").reduce((a,x) => a+x.amount,0);
+  const exp = state.budget.filter(x => x.type==="expense").reduce((a,x) => a+x.amount,0);
+
+  $("#budgetIncome").textContent = money(inc);
+  $("#budgetExpenses").textContent = money(exp);
+  $("#budgetBalance").textContent = money(inc-exp);
+
+  $("#budgetList").innerHTML = state.budget.slice().reverse().map(x =>
+    item(x.title,`${dateFmt(x.date)} · ${x.type==="income"?"Income":"Expense"}`,
+    `<strong style="color:${x.type==="income"?"#71816c":"#a45e57"}">${x.type==="income"?"+":"−"}${money(x.amount)}</strong>
+    <button class="small-action" type="button" data-delete="budget" data-id="${x.id}">×</button>`)
+  ).join("") || empty("No budget entries yet. Add an income or expense to begin.");
+}
+
+function renderHandoff() {
+  $("#handoffEvents").innerHTML = upcoming().slice(0,6)
+    .map(e => item(e.title,dateFmt(e.date))).join("") || empty("No upcoming events.");
+
+  $("#handoffTasks").innerHTML = openTasks().slice(0,6)
+    .map(t => item(t.title,t.due?"Due "+dateFmt(t.due):"No due date")).join("") || empty("No open tasks.");
+
+  $("#handoffNotes").value = state.handoff;
+}
+
+function renderAll() {
+  renderDashboard();
+  renderTasks();
+  renderEvents();
+  renderCalendar();
+  renderMeetings();
+  renderBudget();
+  renderHandoff();
+}
+
+const titles = {
+  dashboard:["Welcome to ClubKit","A clearer view of everything your club has going on."],
+  calendar:["Club calendar","Keep meetings, events, and deadlines in view."],
+  tasks:["Tasks & to-dos","Turn plans into clear next steps."],
+  events:["Event planner","Give every club activity a plan."],
+  meetings:["Meeting notebook","Keep decisions and follow-ups together."],
+  budget:["Budget tracker","Keep an eye on planned club funds."],
+  handoff:["Officer handoff","Help the next leadership team pick up where you left off."]
 };
+
+/* Each sidebar button receives its own click listener. */
+document.querySelectorAll(".nav-btn").forEach(button => {
+  button.addEventListener("click",function() {
+    const name = this.getAttribute("data-view");
+    const selectedView = document.getElementById("view-"+name);
+
+    if (!selectedView || !titles[name]) return;
+
+    document.querySelectorAll(".view").forEach(view => view.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(nav => nav.classList.remove("active"));
+
+    selectedView.classList.add("active");
+    this.classList.add("active");
+
+    $("#pageTitle").textContent = titles[name][0];
+    $("#pageSubtitle").textContent = titles[name][1];
+
+    if (name==="handoff") renderHandoff();
+
+    window.scrollTo(0,0);
+  });
+});
+
+/* Dashboard shortcuts and other action buttons. */
+document.addEventListener("click",e => {
+  const go = e.target.closest("[data-go]");
+  if (go) {
+    const button = document.querySelector(`.nav-btn[data-view="${go.dataset.go}"]`);
+    if (button) button.click();
+  }
+
+  const action = e.target.closest("[data-action]");
+  if (action) openModal(action.dataset.action);
+
+  const del = e.target.closest("[data-delete]");
+  if (del) {
+    const key = del.dataset.delete;
+    if (Array.isArray(state[key])) {
+      state[key] = state[key].filter(x => x.id!==del.dataset.id);
+      save(key);
+      renderAll();
+    }
+  }
+});
+
+document.addEventListener("change",e => {
+  if (e.target.matches("[data-toggle-task]")) {
+    const task = state.tasks.find(x => x.id===e.target.dataset.toggleTask);
+    if (task) {
+      task.done = e.target.checked;
+      save("tasks");
+      renderAll();
+    }
+  }
+});
+
+$("#prevMonth").addEventListener("click",() => {
+  monthCursor.setMonth(monthCursor.getMonth()-1);
+  renderCalendar();
+});
+
+$("#nextMonth").addEventListener("click",() => {
+  monthCursor.setMonth(monthCursor.getMonth()+1);
+  renderCalendar();
+});
+
+function closeModal() {
+  $("#modalBackdrop").classList.remove("open");
+}
+
+$("#closeModal").addEventListener("click",closeModal);
+$("#modalBackdrop").addEventListener("click",e => {
+  if (e.target===$("#modalBackdrop")) closeModal();
+});
+
+function field(label,name,type="text",placeholder="",required=true) {
+  return `<div class="field"><label>${label}</label>
+    <input name="${name}" type="${type}" placeholder="${placeholder}" ${required?"required":""}></div>`;
+}
+
+function openModal(type) {
+  const configs = {
+    "add-task":{
+      title:"Add a task",
+      fields:field("Task name","title","text","What needs to get done?")+
+      `<div class="form-grid">${field("Due date","due","date","",false)}
+      <div class="field"><label>Priority</label><select name="priority"><option>Normal</option><option>High</option><option>Low</option></select></div></div>`,
+      submit:"Save task"
+    },
+    "add-event":{
+      title:"Plan an event",
+      fields:field("Event name","title","text","Club meeting, fundraiser, performance...")+
+      `<div class="form-grid">${field("Date","date","date")}${field("Time","time","time","",false)}</div>`+
+      field("Location or link","location","text","Optional",false),
+      submit:"Save event"
+    },
+    "add-meeting":{
+      title:"New meeting notes",
+      fields:field("Meeting title","title","text","Weekly club meeting")+
+      field("Date","date","date")+
+      `<div class="field"><label>Agenda, decisions, and follow-ups</label>
+      <textarea name="notes" placeholder="Topics discussed, decisions made, and next steps..."></textarea></div>`,
+      submit:"Save notes"
+    },
+    "add-budget":{
+      title:"Add budget entry",
+      fields:field("Description","title","text","e.g. Bake sale supplies")+
+      `<div class="form-grid"><div class="field"><label>Type</label>
+      <select name="type"><option value="income">Income</option><option value="expense">Expense</option></select></div>
+      ${field("Amount ($)","amount","number","0.00")}</div>`+
+      field("Date","date","date"),
+      submit:"Save entry"
+    }
+  };
+
+  const config = configs[type];
+  if (!config) return;
+
+  $("#modalTitle").textContent = config.title;
+  $("#modalForm").innerHTML = config.fields+
+    `<div class="form-actions">
+      <button type="button" class="btn outline" id="cancelModal">Cancel</button>
+      <button class="btn" type="submit">${config.submit}</button>
+    </div>`;
+
+  $("#modalBackdrop").classList.add("open");
+  $("#cancelModal").addEventListener("click",closeModal);
+
+  $("#modalForm").onsubmit = e => {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const v = Object.fromEntries(formData.entries());
+
+    if (type==="add-task") {
+      state.tasks.push({id:id(),title:v.title,due:v.due,priority:v.priority,done:false});
+    }
+
+    if (type==="add-event") {
+      state.events.push({id:id(),title:v.title,date:v.date,time:v.time,location:v.location});
+    }
+
+    if (type==="add-meeting") {
+      state.meetings.push({id:id(),title:v.title,date:v.date,notes:v.notes});
+    }
+
+    if (type==="add-budget") {
+      const amount = Number(v.amount);
+      if (!Number.isFinite(amount)||amount<0) {
+        alert("Enter a valid amount.");
+        return;
+      }
+      state.budget.push({id:id(),title:v.title,date:v.date,type:v.type,amount});
+    }
+
+    const key = {
+      "add-task":"tasks","add-event":"events",
+      "add-meeting":"meetings","add-budget":"budget"
+    }[type];
+
+    save(key);
+    closeModal();
+    renderAll();
+  };
+}
+
+$("#saveHandoff").addEventListener("click",() => {
+  state.handoff = $("#handoffNotes").value;
+  save("handoff");
+  $("#handoffSaved").textContent = "Saved in this browser.";
+});
+
+$("#downloadHandoff").addEventListener("click",() => {
+  const lines = [
+    "CLUBKIT — OFFICER HANDOFF",
+    "Generated: "+new Date().toLocaleDateString(),
+    "",
+    "UPCOMING EVENTS",
+    ...upcoming().map(e => `- ${e.title} — ${dateFmt(e.date)} ${e.time||""}`),
+    "",
+    "OPEN TASKS",
+    ...openTasks().map(t => `- ${t.title} — ${t.due?dateFmt(t.due):"No due date"}`),
+    "",
+    "BUDGET ENTRIES",
+    ...state.budget.map(x => `- ${x.title}: ${x.type} ${money(x.amount)} (${dateFmt(x.date)})`),
+    "",
+    "MEETING NOTES",
+    ...state.meetings.map(n => `${n.title} — ${dateFmt(n.date)}\n${n.notes}`),
+    "",
+    "HANDOFF NOTES",
+    state.handoff,
+    "",
+    "Reminder: Do not include passwords or private student information."
+  ];
+
+  const blob = new Blob([lines.join("\n")],{type:"text/plain"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "clubkit-officer-handoff.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+
+/* Render the app after the page elements are ready. */
 renderAll();
 </script>
 </body>
