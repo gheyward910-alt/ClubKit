@@ -482,8 +482,66 @@ h1 {
   <p id="connection-status" style="padding:12px;text-align:center;">
     Checking Supabase connection...
   </p>
-<div class="app">
+  <div id="clubkit-login" style="
+  max-width:420px;
+  margin:60px auto;
+  padding:30px;
+  background:#fffdfa;
+  border-radius:18px;
+  box-shadow:0 8px 30px rgba(80,50,40,.08);
+  text-align:center;
+">
+  <h1 style="color:#a66f70;">ClubKit</h1>
+  <p>ORGANIZE YOUR CLUB. MAKE THINGS HAPPEN.</p>
 
+  <h2>Welcome to ClubKit!</h2>
+  <p>Sign in or create your account.</p>
+
+  <form id="auth-form">
+    <input
+      id="auth-email"
+      type="email"
+      placeholder="Email address"
+      required
+      style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;"
+    >
+
+    <input
+      id="auth-password"
+      type="password"
+      placeholder="Password"
+      required
+      minlength="8"
+      style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;"
+    >
+
+    <button type="submit" style="
+      width:100%;
+      padding:13px;
+      margin-top:12px;
+      background:#a66f70;
+      color:white;
+      border:0;
+      border-radius:9px;
+      cursor:pointer;
+    ">Sign In</button>
+
+    <button type="button" id="signup-button" style="
+      width:100%;
+      padding:13px;
+      margin-top:10px;
+      background:#f1dfdc;
+      color:#704b4b;
+      border:0;
+      border-radius:9px;
+      cursor:pointer;
+    ">Create Account</button>
+  </form>
+
+  <p id="auth-message" role="status"></p>
+</div>
+<div class="app" id="clubkit-dashboard" hidden>
+  
 <aside class="sidebar">
   <div class="brand">
     <div id="brandLogoContainer" class="brand-mark">
@@ -1196,9 +1254,16 @@ updateClubBranding();
 </script>
 
 <!-- Supabase connection check -->
+
 <script>
-const SUPABASE_URL = "https://utzifvcrbnezplknwadh.supabase.co";
+const SUPABASE_URL = "https://utzifvcrbnezplknwadh.supabase.co/rest/v1/";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OHlHKBCz32HpS8t2Pzu-vw__QtnD9Cb";
+
+// Create the client where the whole page can access it.
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
 async function checkSupabaseConnection() {
   const status = document.getElementById("connection-status");
@@ -1212,19 +1277,12 @@ async function checkSupabaseConnection() {
 
     if (
       !SUPABASE_URL.startsWith("https://") ||
-      SUPABASE_URL.includes("PASTE_YOUR") ||
+      SUPABASE_URL.includes("YOUR_SUPABASE") ||
       !SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_")
     ) {
-      throw new Error("Add your Supabase Project URL and publishable key.");
+      throw new Error("Check your Supabase Project URL and publishable key.");
     }
 
-    // Create the Supabase client for future app integration.
-    const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
-
-    // Check whether the Supabase Auth service is reachable.
     const response = await fetch(
       SUPABASE_URL + "/auth/v1/health",
       {
@@ -1251,5 +1309,6 @@ async function checkSupabaseConnection() {
 
 checkSupabaseConnection();
 </script>
+
 </body>
 </html>
