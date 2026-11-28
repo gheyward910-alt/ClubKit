@@ -1197,5 +1197,14 @@ $("#downloadHandoff").addEventListener("click",() => {
 renderAll();
 updateClubBranding();
 </script>
+  <script>
+const SUPABASE_URL = "https://utzifvcrbnezplknwadh.supabase.co/rest/v1/";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OHlHKBCz32HpS8t2Pzu-vw__QtnD9Cb";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+</script>
 </body>
 </html>
