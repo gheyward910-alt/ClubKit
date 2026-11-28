@@ -1202,9 +1202,20 @@ const SUPABASE_URL = "https://utzifvcrbnezplknwadh.supabase.co/rest/v1/";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OHlHKBCz32HpS8t2Pzu-vw__QtnD9Cb";
 
 const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
+  https://utzifvcrbnezplknwadh.supabase.co/rest/v1/,
+  sb_publishable_OHlHKBCz32HpS8t2Pzu-vw__QtnD9Cb
 );
+    supabaseClient
+  .from("clubs")
+  .select("id")
+  .limit(1)
+  .then(({ data, error }) => {
+    if (error) {
+      console.error("ClubKit connection test failed:", error.message);
+    } else {
+      console.log("ClubKit connected to Supabase!");
+    }
+  });
 </script>
 </body>
 </html>
