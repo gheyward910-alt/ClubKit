@@ -1308,6 +1308,101 @@ async function checkSupabaseConnection() {
 }
 
 checkSupabaseConnection();
+  
+// CLUBKIT LOGIN AND SIGNUP
+
+const loginScreen = document.getElementById("clubkit-login");
+const dashboard = document.getElementById("clubkit-dashboard");
+const authForm = document.getElementById("auth-form");
+const signupButton = document.getElementById("signup-button");
+const authMessage = document.getElementById("auth-message");
+
+function showAuthMessage(message, isError = false) {
+  authMessage.textContent = message;
+  authMessage.style.color = isError ? "#b45309" : "#287a52";
+}
+
+function updateAuthScreen(session) {
+  const loggedIn = Boolean(session);
+
+  loginScreen.hidden = loggedIn;
+  dashboard.hidden = !loggedIn;
+}
+
+// Check whether someone is already signed in.
+supabaseClient.auth.getSession().then(({ data, error }) => {
+  if (error) {
+    showAuthMessage(error.message, true);
+    return;
+  }
+
+  updateAuthScreen(data.session);
+});
+
+// Sign in.
+authForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById("auth-email").value.trim();
+  const password = document.getElementById("auth-password").value;
+
+  showAuthMessage("Signing in...");
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showAuthMessage(error.message, true);
+    return;
+  }
+
+  updateAuthScreen(data.session);
+});
+
+// Create an account.
+signupButton.addEventListener("click", async () => {
+  const email = document.getElementById("auth-email").value.trim();
+  const password = document.getElementById("auth-password").value;
+
+  if (!email || !password) {
+    showAuthMessage("Enter your email and password first.", true);
+    return;
+  }
+
+  if (password.length < 8) {
+    showAuthMessage("Your password must be at least 8 characters.", true);
+    return;
+  }
+
+  showAuthMessage("Creating your account...");
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: window.location.origin + window.location.pathname
+    }
+  });
+
+  if (error) {
+    showAuthMessage(error.message, true);
+    return;
+  }
+
+  if (data.session) {
+    updateAuthScreen(data.session);
+  } else {
+    showAuthMessage("Account created! Check your email to confirm your account, then sign in.");
+  }
+});
+
+// Keep the screen updated when authentication changes.
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  updateAuthScreen(session);
+});
+
 </script>
 
 </body>
