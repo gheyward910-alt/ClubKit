@@ -488,7 +488,6 @@ h1 {
    style="padding:12px;text-align:center;">
   Checking Supabase connection...
 </p>
-  window.addEventListener("load", checkSupabaseConnection);
 <div class="app">
 
 <aside class="sidebar">
@@ -1201,6 +1200,7 @@ $("#downloadHandoff").addEventListener("click",() => {
 /* Initial setup */
 renderAll();
 updateClubBranding();
+  window.addEventListener("load", checkSupabaseConnection);
 </script>
   <script>
 const SUPABASE_URL = "https://utzifvcrbnezplknwadh.supabase.co/rest/v1/";
