@@ -1341,12 +1341,12 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
 
 // Sign in.
 authForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+event.preventDefault();
+showAuthMessage("The Sign In button is working!");
 
   const email = document.getElementById("auth-email").value.trim();
   const password = document.getElementById("auth-password").value;
 
-  showAuthMessage("Signing in...");
 
   const { data, error } = await supabaseClient.auth.signInWithPassword({
     email,
