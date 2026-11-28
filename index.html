@@ -1211,6 +1211,7 @@ const supabaseClient = window.supabase.createClient(
   sb_publishable_OHlHKBCz32HpS8t2Pzu-vw__QtnD9Cb
 );
     async function checkSupabaseConnection() {
+      console.log("ClubKit connection test started");
   const status = document.getElementById("connection-status");
 
   status.textContent = "Checking connection...";
