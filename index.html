@@ -558,7 +558,18 @@ h1 {
       <strong id="brandName">ClubKit</strong>
       <small>PLAN · ORGANIZE · LEAD</small>
     </div>
-  </div>
+   </div>
+
+  <button id="signout-button" type="button" style="
+    width:100%;
+    padding:11px;
+    margin:12px 0;
+    background:#f1dfdc;
+    color:#704b4b;
+    border:0;
+    border-radius:9px;
+    cursor:pointer;
+  ">Sign Out</button>
 
   <div>
     <div class="nav-label">Workspace</div>
@@ -1401,7 +1412,20 @@ signupButton.addEventListener("click", async () => {
 supabaseClient.auth.onAuthStateChange((_event, session) => {
   updateAuthScreen(session);
 });
+// CLUBKIT SIGN OUT
 
+const signoutButton = document.getElementById("signout-button");
+
+signoutButton.addEventListener("click", async () => {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    showAuthMessage(error.message, true);
+    return;
+  }
+
+  showAuthMessage("You have signed out.");
+});
 </script>
 
 </body>
