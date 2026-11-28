@@ -163,6 +163,29 @@ h1 {
 }
 .view { display:none }
 .view.active { display:block }
+
+/* Privacy notice */
+.privacy-notice {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  background:#fff9f5;
+  border:1px solid var(--line);
+  border-left:4px solid var(--rose);
+  border-radius:13px;
+  padding:14px 17px;
+  margin-bottom:20px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+.privacy-notice strong {
+  display:block;
+  color:var(--brown);
+  margin-bottom:3px;
+  font-size:13px;
+}
+
 .hero {
   background:linear-gradient(115deg,#f1d9d4,#f8eae4 65%,#f4e4d9);
   border-radius:22px;
@@ -502,6 +525,18 @@ h1 {
 </aside>
 
 <main>
+
+<!-- Privacy notice -->
+<div class="privacy-notice">
+  <span style="font-size:20px">🔒</span>
+  <div>
+    <strong>Your information stays in this browser.</strong>
+    ClubKit currently saves information on this device only.
+    Your information is not shared or synchronized with other club members.
+    Avoid entering passwords or private student information.
+  </div>
+</div>
+
 <header class="topbar">
   <div>
     <div class="eyebrow">Your club workspace</div>
