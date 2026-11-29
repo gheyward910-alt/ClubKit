@@ -1494,8 +1494,11 @@ console.log("User error:", userError);
     document.getElementById("newClubName").value = "";
 
   } catch (error) {
-    createClubMessage.textContent = "Error: " + error.message;
-  } finally {
+createClubMessage.textContent =
+  "Error: " + error.message +
+  " | Code: " + (error.code || "none") +
+  " | Details: " + (error.details || "none") +
+  " | Hint: " + (error.hint || "none");  } finally {
     createClubButton.disabled = false;
   }
 });
