@@ -1468,6 +1468,9 @@ createClubButton.addEventListener("click", async () => {
   try {
     const { data: userData, error: userError } =
       await supabaseClient.auth.getUser();
+    createClubMessage.textContent =
+  "Signed-in user found: " + Boolean(userData.user) +
+  " | User lookup error: " + (userError?.message || "none");
     console.log("Signed-in user:", userData.user?.id);
 console.log("User error:", userError);
 
