@@ -1449,6 +1449,54 @@ signoutButton.addEventListener("click", async () => {
 
   showAuthMessage("You have signed out.");
 });
+  // CLUBKIT CREATE CLUB
+
+const createClubButton = document.getElementById("createClubButton");
+const createClubMessage = document.getElementById("createClubMessage");
+
+createClubButton.addEventListener("click", async () => {
+  const name = document.getElementById("newClubName").value.trim();
+
+  if (!name) {
+    createClubMessage.textContent = "Please enter a club name.";
+    return;
+  }
+
+  createClubButton.disabled = true;
+  createClubMessage.textContent = "Creating your club...";
+
+  try {
+    const { data: userData, error: userError } =
+      await supabaseClient.auth.getUser();
+
+    if (userError || !userData.user) {
+      throw new Error("Please sign in before creating a club.");
+    }
+
+    const { data, error } = await supabaseClient
+      .from("clubs")
+      .insert({
+        name: name,
+        created_by: userData.user.id
+      })
+      .select("id, name")
+      .single();
+
+    if (error) {
+      throw error;
+    }
+
+    createClubMessage.textContent =
+      "Success! Your club " + data.name + " has been created.";
+
+    document.getElementById("newClubName").value = "";
+
+  } catch (error) {
+    createClubMessage.textContent = "Error: " + error.message;
+  } finally {
+    createClubButton.disabled = false;
+  }
+});
 </script>
 
 </body>
