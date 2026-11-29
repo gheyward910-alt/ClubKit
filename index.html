@@ -1449,7 +1449,8 @@ signoutButton.addEventListener("click", async () => {
 
   showAuthMessage("You have signed out.");
 });
-  // CLUBKIT CREATE CLUB
+
+// CLUBKIT CREATE CLUB
 
 const createClubButton = document.getElementById("createClubButton");
 const createClubMessage = document.getElementById("createClubMessage");
@@ -1463,19 +1464,22 @@ createClubButton.addEventListener("click", async () => {
   }
 
   createClubButton.disabled = true;
-  createClubMessage.textContent = "Creating your club...";
+  createClubMessage.textContent = "Checking sign-in...";
 
   try {
     const { data: userData, error: userError } =
       await supabaseClient.auth.getUser();
-    
- createClubMessage.textContent =
-  "Signed-in user found: " + Boolean(userData?.user) +
-  " | User lookup error: " + (userError?.message || "none");
 
-    if (userError || !userData.user) {
-      throw new Error("Please sign in before creating a club.");
+    if (userError) {
+      throw new Error("User lookup failed: " + userError.message);
     }
+
+    if (!userData.user) {
+      throw new Error("No signed-in user was found. Please sign in again.");
+    }
+
+    createClubMessage.textContent =
+      "Signed-in user found: YES. Creating club...";
 
     const { data, error } = await supabaseClient
       .from("clubs")
@@ -1496,14 +1500,16 @@ createClubButton.addEventListener("click", async () => {
     document.getElementById("newClubName").value = "";
 
   } catch (error) {
-createClubMessage.textContent =
-  "Error: " + error.message +
-  " | Code: " + (error.code || "none") +
-  " | Details: " + (error.details || "none") +
-  " | Hint: " + (error.hint || "none");  } finally {
+    createClubMessage.textContent =
+      "Error: " + error.message +
+      " | Code: " + (error.code || "none") +
+      " | Details: " + (error.details || "none") +
+      " | Hint: " + (error.hint || "none");
+  } finally {
     createClubButton.disabled = false;
   }
 });
+
 </script>
 
 </body>
