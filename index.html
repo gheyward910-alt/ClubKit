@@ -1468,6 +1468,8 @@ createClubButton.addEventListener("click", async () => {
   try {
     const { data: userData, error: userError } =
       await supabaseClient.auth.getUser();
+    console.log("Signed-in user:", userData.user?.id);
+console.log("User error:", userError);
 
     if (userError || !userData.user) {
       throw new Error("Please sign in before creating a club.");
