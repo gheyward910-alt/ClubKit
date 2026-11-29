@@ -713,7 +713,30 @@ h1 {
 </section>
 
 <section class="view" id="view-settings">
-  <div class="page-tools"><p>Make ClubKit feel like your own club workspace.</p></div>
+  <div class="page-tools"><p>Make ClubKit feel like your own club workspace.</p>
+  </div>
+  <div class="panel">
+  <div class="panel-head">
+    <h3>Create your club</h3>
+    <small>Start a shared club workspace</small>
+  </div>
+
+  <div class="field">
+    <label for="newClubName">New club name</label>
+    <input
+      id="newClubName"
+      type="text"
+      maxlength="60"
+      placeholder="Enter your club name"
+    >
+  </div>
+
+  <button class="btn" type="button" id="createClubButton">
+    Create Club
+  </button>
+
+  <p id="createClubMessage" class="item-meta" role="status"></p>
+</div>
 
   <div class="panel">
     <div class="panel-head">
