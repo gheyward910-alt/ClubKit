@@ -1372,89 +1372,34 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
     showAuthMessage(error.message, true);
     return;
   }
-
   updateAuthScreen(data.session);
 });
-  supabaseClient.auth.onAuthStateChange((_event, session) => {
+
+// Keep the screen updated when authentication changes.
+supabaseClient.auth.onAuthStateChange((_event, session) => {
   updateAuthScreen(session);
 });
-  async function testClubKitAuth() {
-  const message = document.getElementById("createClubMessage");
-
-  try {
-    const { data: userData, error: userError } =
-      await supabaseClient.auth.getUser();
-
-    if (userError || !userData.user) {
-      throw new Error("Could not find signed-in user.");
-    }
-
-    const { data: match, error: matchError } =
-      await supabaseClient.rpc(
-        "clubkit_check_creator_id",
-        { p_user_id: userData.user.id }
-      );
-
-    if (matchError) {
-      throw matchError;
-    }
-
-    message.textContent = "User ID match: " + match;
-
-  } catch (error) {
-    message.textContent = "Check failed: " + error.message;
-  }
-}
-
-message.textContent = "User ID match: " + match;
-  if (error) {
-    message.textContent = "Diagnostic error: " + error.message;
-    return;
-  }
-
-  message.textContent =
-    "Database user: " + data[0].current_user_id +
-    " | Role: " + data[0].auth_role;
-}
 
 // Sign in.
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-
   showAuthMessage("Signing in...");
 
   const email = document.getElementById("auth-email").value.trim();
   const password = document.getElementById("auth-password").value;
 
   try {
-    const { data, error } =
-      await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
-
-    if (error) {
-      throw error;
-    }
-
-    if (!data.session) {
-      throw new Error("Sign-in succeeded, but no session was returned.");
-    }
-
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+    if (error) throw error;
+    if (!data.session) throw new Error("No sign-in session was returned.");
     updateAuthScreen(data.session);
     showAuthMessage("Signed in successfully.");
-
   } catch (error) {
-    showAuthMessage(error.message, true);
+    showAuthMessage(error.message || "Sign-in failed. Please try again.", true);
   }
-});
-
-  if (error) {
-    showAuthMessage(error.message, true);
-    return;
-  }
-
-  updateAuthScreen(data.session);
 });
 
 // Create an account.
@@ -1466,38 +1411,52 @@ signupButton.addEventListener("click", async () => {
     showAuthMessage("Enter your email and password first.", true);
     return;
   }
-
   if (password.length < 8) {
     showAuthMessage("Your password must be at least 8 characters.", true);
     return;
   }
 
   showAuthMessage("Creating your account...");
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: window.location.origin + window.location.pathname
+      }
+    });
+    if (error) throw error;
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: {
-      emailRedirectTo: window.location.origin + window.location.pathname
+    if (data.session) {
+      updateAuthScreen(data.session);
+      showAuthMessage("Account created and signed in.");
+    } else {
+      showAuthMessage("Account created! Check your email to confirm your account, then sign in.");
     }
-  });
-
-  if (error) {
-    showAuthMessage(error.message, true);
-    return;
-  }
-
-  if (data.session) {
-    updateAuthScreen(data.session);
-  } else {
-    showAuthMessage("Account created! Check your email to confirm your account, then sign in.");
+  } catch (error) {
+    showAuthMessage(error.message || "Account creation failed. Please try again.", true);
   }
 });
 
-// Keep the screen updated when authentication changes.
-supabaseClient.auth.onAuthStateChange((_event, session) => {
-  updateAuthScreen(session);
-});
+// Database login diagnostic.
+async function testClubKitAuth() {
+  const message = document.getElementById("createClubMessage");
+  try {
+    const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+    if (userError) throw userError;
+    if (!userData.user) throw new Error("Please sign in first.");
+
+    const { data: match, error: matchError } = await supabaseClient.rpc(
+      "clubkit_check_creator_id",
+      { p_user_id: userData.user.id }
+    );
+    if (matchError) throw matchError;
+    message.textContent = "User ID match: " + match;
+  } catch (error) {
+    message.textContent = "Check failed: " + (error.message || "Unknown error");
+  }
+}
+
 // CLUBKIT SIGN OUT
 
 const signoutButton = document.getElementById("signout-button");
@@ -1606,18 +1565,6 @@ async function testClubKitAuth() {
   } catch (error) {
     message.textContent = "Check failed: " + error.message;
   }
-}
-
-  const message = document.getElementById("createClubMessage");
-
-  if (error) {
-    message.textContent = "Diagnostic error: " + error.message;
-    return;
-  }
-
-  message.textContent =
-    "Database user: " + data[0].current_user_id +
-    " | Role: " + data[0].auth_role;
 }
 
 </script>
