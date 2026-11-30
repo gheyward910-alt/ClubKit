@@ -1520,21 +1520,19 @@ if (sessionUserId !== browserUserId) {
 
 createClubMessage.textContent = "Sign-in verified. Creating club...";
     
-    const { data, error } = await supabaseClient
-      .from("clubs")
-      .insert({
-        name: name,
-        created_by: userData.user.id
-      })
-      .select("id, name")
-      .single();
+   const { error } = await supabaseClient
+  .from("clubs")
+  .insert({
+    name: name,
+    created_by: userData.user.id
+  });
 
-    if (error) {
-      throw error;
-    }
+if (error) {
+  throw error;
+}
 
-    createClubMessage.textContent =
-      "Success! Your club " + data.name + " has been created.";
+createClubMessage.textContent =
+  "Success! Your club " + name + " has been created.";
 
     document.getElementById("newClubName").value = "";
 
