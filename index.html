@@ -1378,6 +1378,22 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
   supabaseClient.auth.onAuthStateChange((_event, session) => {
   updateAuthScreen(session);
 });
+  async function testClubKitAuth() {
+  const { data, error } = await supabaseClient.rpc(
+    "clubkit_auth_diagnostic"
+  );
+
+  const message = document.getElementById("createClubMessage");
+
+  if (error) {
+    message.textContent = "Diagnostic error: " + error.message;
+    return;
+  }
+
+  message.textContent =
+    "Database user: " + data[0].current_user_id +
+    " | Role: " + data[0].auth_role;
+}
 
 // Sign in.
 authForm.addEventListener("submit", async (event) => {
