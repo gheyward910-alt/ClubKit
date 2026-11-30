@@ -1384,7 +1384,21 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
   );
 
   const message = document.getElementById("createClubMessage");
+const { data: userData } =
+  await supabaseClient.auth.getUser();
 
+const { data: match, error: matchError } =
+  await supabaseClient.rpc(
+    "clubkit_check_creator_id",
+    { p_user_id: userData.user.id }
+  );
+
+if (matchError) {
+  message.textContent = "Check failed: " + matchError.message;
+  return;
+}
+
+message.textContent = "User ID match: " + match;
   if (error) {
     message.textContent = "Diagnostic error: " + error.message;
     return;
