@@ -745,14 +745,12 @@ h1 {
     Invitations expire after seven days.
   </p>
 
-  <div class="field">
-    <label for="inviteClubId">Club ID</label>
-    <input
-      id="inviteClubId"
-      type="text"
-      placeholder="Your club ID will appear here"
-    >
-  </div>
+<div class="field">
+  <label for="inviteClubId">Choose your club</label>
+  <select id="inviteClubId">
+    <option value="">Loading your clubs...</option>
+  </select>
+</div>
 
   <button class="btn" type="button" id="createInvitationButton">
     Create Invitation
