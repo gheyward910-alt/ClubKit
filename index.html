@@ -733,11 +733,14 @@ h1 {
 
   <button class="btn" type="button" id="createClubButton">
     Create Club
-  </button>
+</button>
 
-  <p id="createClubMessage" class="item-meta" role="status"></p>
+<button type="button" onclick="testClubKitAuth()">
+  Test Database Login
+</button>
+
+<p id="createClubMessage" class="item-meta" role="status"></p>
 </div>
-
   <div class="panel">
     <div class="panel-head">
       <h3>Club identity</h3>
@@ -1519,6 +1522,23 @@ createClubMessage.textContent =
     createClubButton.disabled = false;
   }
 });
+
+async function testClubKitAuth() {
+  const { data, error } = await supabaseClient.rpc(
+    "clubkit_auth_diagnostic"
+  );
+
+  const message = document.getElementById("createClubMessage");
+
+  if (error) {
+    message.textContent = "Diagnostic error: " + error.message;
+    return;
+  }
+
+  message.textContent =
+    "Database user: " + data[0].current_user_id +
+    " | Role: " + data[0].auth_role;
+}
 
 </script>
 
