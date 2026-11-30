@@ -1508,8 +1508,8 @@ if (sessionError) {
 }
 
 createClubMessage.textContent =
-  "Sending request as: " + userData.user.id;
-
+  "Browser user ID: " + userData.user.id;
+    
     const { data, error } = await supabaseClient
       .from("clubs")
       .insert({
