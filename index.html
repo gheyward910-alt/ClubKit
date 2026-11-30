@@ -1372,6 +1372,9 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
 
   updateAuthScreen(data.session);
 });
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+  updateAuthScreen(session);
+});
 
 // Sign in.
 authForm.addEventListener("submit", async (event) => {
