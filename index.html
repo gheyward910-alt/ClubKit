@@ -1379,23 +1379,31 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
   updateAuthScreen(session);
 });
   async function testClubKitAuth() {
-  const { data, error } = await supabaseClient.rpc(
-    "clubkit_auth_diagnostic"
-  );
-
   const message = document.getElementById("createClubMessage");
-const { data: userData } =
-  await supabaseClient.auth.getUser();
 
-const { data: match, error: matchError } =
-  await supabaseClient.rpc(
-    "clubkit_check_creator_id",
-    { p_user_id: userData.user.id }
-  );
+  try {
+    const { data: userData, error: userError } =
+      await supabaseClient.auth.getUser();
 
-if (matchError) {
-  message.textContent = "Check failed: " + matchError.message;
-  return;
+    if (userError || !userData.user) {
+      throw new Error("Could not find signed-in user.");
+    }
+
+    const { data: match, error: matchError } =
+      await supabaseClient.rpc(
+        "clubkit_check_creator_id",
+        { p_user_id: userData.user.id }
+      );
+
+    if (matchError) {
+      throw matchError;
+    }
+
+    message.textContent = "User ID match: " + match;
+
+  } catch (error) {
+    message.textContent = "Check failed: " + error.message;
+  }
 }
 
 message.textContent = "User ID match: " + match;
