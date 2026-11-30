@@ -1490,6 +1490,7 @@ createClubMessage.textContent =
   " | Session ID: " + (sessionData.session?.user?.id || "NO SESSION") +
   " | Match: " +
   (userData.user.id === sessionData.session?.user?.id);
+    return;
 
     const { data, error } = await supabaseClient
       .from("clubs")
