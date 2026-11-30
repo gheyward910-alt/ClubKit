@@ -1618,7 +1618,126 @@ async function testClubKitAuth() {
     message.textContent = "Check failed: " + error.message;
   }
 }
+// Load the clubs belonging to the signed-in user.
+async function loadInviteClubs() {
+  const clubSelect = document.getElementById("inviteClubId");
+  const message = document.getElementById("invitationMessage");
 
+  if (!clubSelect) return;
+
+  clubSelect.innerHTML = '<option value="">Loading clubs...</option>';
+
+  const { data: clubs, error } = await supabaseClient
+    .from("clubs")
+    .select("id, name")
+    .order("created_at", { ascending: false });
+
+  clubSelect.innerHTML = "";
+
+  if (error) {
+    clubSelect.innerHTML =
+      '<option value="">Could not load clubs</option>';
+    message.textContent = "Could not load your clubs. Please sign in again.";
+    return;
+  }
+
+  if (!clubs || clubs.length === 0) {
+    clubSelect.innerHTML =
+      '<option value="">No clubs found</option>';
+    message.textContent = "Create a club before inviting members.";
+    return;
+  }
+
+  clubSelect.innerHTML =
+    '<option value="">Choose a club...</option>';
+
+  clubs.forEach((club) => {
+    const option = document.createElement("option");
+    option.value = club.id;
+    option.textContent = club.name;
+    clubSelect.appendChild(option);
+  });
+
+  message.textContent = "";
+}
+
+// Load clubs when the user signs in.
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  if (session) {
+    setTimeout(loadInviteClubs, 0);
+  }
+});
+
+// Also load clubs if the user is already signed in.
+supabaseClient.auth.getSession().then(({ data }) => {
+  if (data.session) {
+    loadInviteClubs();
+  }
+});
+
+// Create an invitation.
+document
+  .getElementById("createInvitationButton")
+  .addEventListener("click", async () => {
+    const clubId = document.getElementById("inviteClubId").value;
+    const message = document.getElementById("invitationMessage");
+    const result = document.getElementById("invitationResult");
+    const linkInput = document.getElementById("invitationLink");
+    const button = document.getElementById("createInvitationButton");
+
+    result.hidden = true;
+
+    if (!clubId) {
+      message.textContent = "Please choose a club first.";
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Creating invitation...";
+
+    try {
+      const { data: invitationCode, error } =
+        await supabaseClient.rpc("create_club_invitation", {
+          p_club_id: clubId
+        });
+
+      if (error) throw error;
+
+      if (typeof invitationCode !== "string" || !invitationCode) {
+        throw new Error("The invitation code was not returned.");
+      }
+
+      const inviteUrl = new URL(window.location.href);
+      inviteUrl.searchParams.set("invite", invitationCode);
+
+      linkInput.value = inviteUrl.toString();
+      result.hidden = false;
+      message.textContent =
+        "Invitation created! Share this link only with the person you intend to invite.";
+    } catch (error) {
+      message.textContent =
+        "Invitation error: " + error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+// Copy the invitation link.
+document
+  .getElementById("copyInvitationButton")
+  .addEventListener("click", async () => {
+    const linkInput = document.getElementById("invitationLink");
+    const message = document.getElementById("invitationMessage");
+
+    try {
+      await navigator.clipboard.writeText(linkInput.value);
+      message.textContent = "Invitation link copied!";
+    } catch (error) {
+      linkInput.select();
+      message.textContent =
+        "Please copy the selected invitation link manually.";
+    }
+  });
 </script>
 
 </body>
