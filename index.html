@@ -1419,16 +1419,35 @@ message.textContent = "User ID match: " + match;
 
 // Sign in.
 authForm.addEventListener("submit", async (event) => {
-event.preventDefault();
-showAuthMessage("Signing in...");
+  event.preventDefault();
+
+  showAuthMessage("Signing in...");
+
   const email = document.getElementById("auth-email").value.trim();
   const password = document.getElementById("auth-password").value;
 
+  try {
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+    if (error) {
+      throw error;
+    }
+
+    if (!data.session) {
+      throw new Error("Sign-in succeeded, but no session was returned.");
+    }
+
+    updateAuthScreen(data.session);
+    showAuthMessage("Signed in successfully.");
+
+  } catch (error) {
+    showAuthMessage(error.message, true);
+  }
+});
 
   if (error) {
     showAuthMessage(error.message, true);
