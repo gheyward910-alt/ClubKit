@@ -1500,15 +1500,25 @@ createClubButton.addEventListener("click", async () => {
       throw new Error("No signed-in user was found. Please sign in again.");
     }
 
- const { data: sessionData, error: sessionError } =
+const { data: sessionData, error: sessionError } =
   await supabaseClient.auth.getSession();
 
 if (sessionError) {
   throw new Error("Session check failed: " + sessionError.message);
 }
 
-createClubMessage.textContent =
-  "Browser user ID: " + userData.user.id;
+if (!sessionData.session) {
+  throw new Error("No active session was found. Please sign in again.");
+}
+
+const sessionUserId = sessionData.session.user.id;
+const browserUserId = userData.user.id;
+
+if (sessionUserId !== browserUserId) {
+  throw new Error("The signed-in user and session do not match. Please sign in again.");
+}
+
+createClubMessage.textContent = "Sign-in verified. Creating club...";
     
     const { data, error } = await supabaseClient
       .from("clubs")
