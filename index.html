@@ -734,6 +734,42 @@ h1 {
   <button class="btn" type="button" id="createClubButton">
     Create Club
 </button>
+    <div class="panel">
+  <div class="panel-head">
+    <h3>Invite Members</h3>
+    <small>Grow your club team</small>
+  </div>
+
+  <p class="item-meta">
+    Create a secure invitation for someone to join your club.
+    Invitations expire after seven days.
+  </p>
+
+  <div class="field">
+    <label for="inviteClubId">Club ID</label>
+    <input
+      id="inviteClubId"
+      type="text"
+      placeholder="Your club ID will appear here"
+    >
+  </div>
+
+  <button class="btn" type="button" id="createInvitationButton">
+    Create Invitation
+  </button>
+
+  <p id="invitationMessage" class="item-meta" role="status"></p>
+
+  <div id="invitationResult" hidden>
+    <div class="field">
+      <label for="invitationLink">Invitation link</label>
+      <input id="invitationLink" type="text" readonly>
+    </div>
+    <button class="btn light" type="button" id="copyInvitationButton">
+      Copy invitation link
+    </button>
+  </div>
+</div>
 
 <button type="button" onclick="testClubKitAuth()">
   Test Database Login
