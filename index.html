@@ -1519,6 +1519,16 @@ if (sessionUserId !== browserUserId) {
 }
 
 createClubMessage.textContent = "Sign-in verified. Creating club...";
+    const { data: diagnostic, error: diagnosticError } =
+  await supabaseClient.rpc("clubkit_auth_diagnostic");
+
+if (diagnosticError) {
+  throw diagnosticError;
+}
+
+createClubMessage.textContent =
+  "Database user: " + diagnostic[0].current_user_id +
+  " | Role: " + diagnostic[0].auth_role;
     
    const { error } = await supabaseClient
   .from("clubs")
