@@ -1155,7 +1155,8 @@ document.querySelectorAll(".nav-btn").forEach(button => {
     $("#pageSubtitle").textContent = titles[name][1];
 
     if (name==="handoff") renderHandoff();
-    if (name==="settings") renderClubSettings();
+if (name==="settings") renderClubSettings();
+if (name==="members") loadMembersClubs();
 
     window.scrollTo(0,0);
   });
