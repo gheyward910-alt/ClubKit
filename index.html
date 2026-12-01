@@ -1412,6 +1412,10 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
 // Keep the screen updated when authentication changes.
 supabaseClient.auth.onAuthStateChange((_event, session) => {
   updateAuthScreen(session);
+  
+  if (session) {
+  setTimeout(() => acceptClubInvitation(session), 0);
+}
 });
 
 // Sign in.
