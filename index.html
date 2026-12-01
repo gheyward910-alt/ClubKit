@@ -1738,6 +1738,36 @@ document
         "Please copy the selected invitation link manually.";
     }
   });
+  // Accept an invitation after the user signs in.
+async function acceptClubInvitation(session) {
+  const params = new URLSearchParams(window.location.search);
+  const invitationCode = params.get("invite");
+
+  if (!invitationCode || !session) return;
+
+  showAuthMessage("Joining your club...");
+
+  const { data: clubId, error } = await supabaseClient.rpc(
+    "accept_club_invitation",
+    { p_code: invitationCode }
+  );
+
+  if (error) {
+    showAuthMessage("Invitation error: " + error.message);
+    return;
+  }
+
+  // Remove the private invitation code from the address bar.
+  params.delete("invite");
+  const newUrl = new URL(window.location.href);
+  newUrl.searchParams.delete("invite");
+  window.history.replaceState({}, "", newUrl.toString());
+
+  showAuthMessage("Success! You've joined the club.");
+
+  await loadInviteClubs();
+  updateAuthScreen(session);
+}
 </script>
 
 </body>
