@@ -1927,8 +1927,8 @@ async function loadClubMembers(clubId) {
     card.className = "list-item";
 
     const name = document.createElement("strong");
-    name.textContent = "Club member " + (index + 1);
-
+name.textContent = member.display_name || "Club member " + (index + 1);
+    
     const role = document.createElement("p");
     role.className = "item-meta";
     role.textContent =
