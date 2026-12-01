@@ -1816,7 +1816,39 @@ async function acceptClubInvitation(session) {
   await loadInviteClubs();
   updateAuthScreen(session);
 }
-  
+  // Save the signed-in member's display name.
+document
+  .getElementById("saveDisplayName")
+  ?.addEventListener("click", async () => {
+    const input = document.getElementById("myDisplayName");
+    const message = document.getElementById("displayNameMessage");
+    const button = document.getElementById("saveDisplayName");
+
+    const displayName = input.value.trim();
+
+    if (displayName.length < 1 || displayName.length > 40) {
+      message.textContent =
+        "Please enter a name between 1 and 40 characters.";
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Saving your display name...";
+
+    const { error } = await supabaseClient.rpc(
+      "update_my_display_name",
+      { p_display_name: displayName }
+    );
+
+    button.disabled = false;
+
+    if (error) {
+      message.textContent = "Could not save name: " + error.message;
+      return;
+    }
+
+    message.textContent = "Your display name has been saved!";
+  });
 // MEMBERS PAGE: Load clubs and display the selected club's roster.
 
 async function loadMembersClubs() {
