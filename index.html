@@ -1801,6 +1801,111 @@ async function acceptClubInvitation(session) {
   await loadInviteClubs();
   updateAuthScreen(session);
 }
+  
+// MEMBERS PAGE: Load clubs and display the selected club's roster.
+
+async function loadMembersClubs() {
+  const select = document.getElementById("membersClubSelect");
+  const message = document.getElementById("membersMessage");
+  const list = document.getElementById("membersList");
+
+  if (!select || !message || !list) return;
+
+  select.innerHTML = '<option value="">Loading clubs...</option>';
+  list.innerHTML = "";
+
+  const { data: clubs, error } = await supabaseClient
+    .from("clubs")
+    .select("id, name")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    select.innerHTML = '<option value="">Could not load clubs</option>';
+    message.textContent = "Could not load clubs: " + error.message;
+    return;
+  }
+
+  select.innerHTML = '<option value="">Choose a club</option>';
+
+  if (!clubs || clubs.length === 0) {
+    message.textContent = "No clubs found for this account yet.";
+    return;
+  }
+
+  clubs.forEach((club) => {
+    const option = document.createElement("option");
+    option.value = club.id;
+    option.textContent = club.name;
+    select.appendChild(option);
+  });
+
+  message.textContent = "Choose a club to view its members.";
+}
+
+async function loadClubMembers(clubId) {
+  const message = document.getElementById("membersMessage");
+  const list = document.getElementById("membersList");
+
+  list.innerHTML = "";
+
+  if (!clubId) {
+    message.textContent = "Choose a club to view its members.";
+    return;
+  }
+
+  message.textContent = "Loading club members...";
+
+  const { data: members, error } = await supabaseClient.rpc(
+    "list_club_members",
+    { p_club_id: clubId }
+  );
+
+  if (error) {
+    message.textContent =
+      error.message.includes("not authorized")
+        ? "Only club presidents and officers can view the member roster."
+        : "Could not load members: " + error.message;
+    return;
+  }
+
+  if (!members || members.length === 0) {
+    message.textContent = "No members found.";
+    return;
+  }
+
+  message.textContent = members.length + " club member(s)";
+
+  members.forEach((member, index) => {
+    const card = document.createElement("div");
+    card.className = "list-item";
+
+    const name = document.createElement("strong");
+    name.textContent = "Club member " + (index + 1);
+
+    const role = document.createElement("p");
+    role.className = "item-meta";
+    role.textContent =
+      member.role.charAt(0).toUpperCase() + member.role.slice(1);
+
+    card.appendChild(name);
+    card.appendChild(role);
+    list.appendChild(card);
+  });
+}
+
+document
+  .getElementById("membersClubSelect")
+  ?.addEventListener("change", (event) => {
+    loadClubMembers(event.target.value);
+  });
+
+// Load clubs when the signed-in user opens the Members page.
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  if (session) {
+    loadMembersClubs();
+  }
+});
+
 </script>
 
 </body>
