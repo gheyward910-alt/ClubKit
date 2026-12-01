@@ -714,6 +714,9 @@ h1 {
 </section>
 <section class="view" id="view-members">
   <div class="page-tools">
+   
+<section class="view" id="view-members">
+  <div class="page-tools">
     <p>See who's part of your club and what role they have.</p>
   </div>
 
@@ -723,13 +726,21 @@ h1 {
       <small>Your club team</small>
     </div>
 
+    <div class="field">
+      <label for="membersClubSelect">Choose your club</label>
+      <select id="membersClubSelect">
+        <option value="">Loading your clubs...</option>
+      </select>
+    </div>
+
     <p id="membersMessage" class="item-meta" role="status">
-      Loading members...
+      Choose a club to view its members.
     </p>
 
     <div id="membersList"></div>
   </div>
 </section>
+
 <section class="view" id="view-settings">
   <div class="page-tools"><p>Make ClubKit feel like your own club workspace.</p>
   </div>
