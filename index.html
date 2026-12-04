@@ -1922,7 +1922,12 @@ async function loadClubMembers(clubId) {
   }
 
   message.textContent = members.length + " club member(s)";
+const { data: { user: currentUser } } =
+  await supabaseClient.auth.getUser();
 
+const currentRole = members.find(
+  member => member.user_id === currentUser?.id
+)?.role;
   members.forEach((member, index) => {
     const card = document.createElement("div");
     card.className = "list-item";
@@ -1935,9 +1940,58 @@ name.textContent = member.display_name || "Club member " + (index + 1);
     role.textContent =
       member.role.charAt(0).toUpperCase() + member.role.slice(1);
 
-    card.appendChild(name);
-    card.appendChild(role);
-    list.appendChild(card);
+card.appendChild(name);
+card.appendChild(role);
+
+// Show Remove button only when the signed-in user has permission.
+const canRemove =
+  member.user_id !== currentUser?.id &&
+  member.role !== "president" &&
+  (
+    currentRole === "president" ||
+    (currentRole === "officer" && member.role === "member")
+  );
+
+if (canRemove) {
+  const removeButton = document.createElement("button");
+  removeButton.type = "button";
+  removeButton.textContent = "Remove member";
+  removeButton.className = "btn";
+
+  removeButton.addEventListener("click", async () => {
+    const confirmed = window.confirm(
+      "Are you sure you want to remove " +
+      (member.display_name || "this member") +
+      " from this club?"
+    );
+
+    if (!confirmed) return;
+
+    removeButton.disabled = true;
+    removeButton.textContent = "Removing...";
+
+    const { error } = await supabaseClient.rpc(
+      "remove_club_member",
+      {
+        p_club_id: clubId,
+        p_user_id: member.user_id
+      }
+    );
+
+    if (error) {
+      alert("Could not remove member: " + error.message);
+      removeButton.disabled = false;
+      removeButton.textContent = "Remove member";
+      return;
+    }
+
+    await loadClubMembers(clubId);
+  });
+
+  card.appendChild(removeButton);
+}
+
+list.appendChild(card);
   });
 }
 
