@@ -1886,7 +1886,8 @@ async function loadMembersClubs() {
     select.appendChild(option);
   });
 
-  message.textContent = "Choose a club to view its members.";
+  select.value = clubs[0].id;
+  await loadClubMembers(select.value);
 }
 
 async function loadClubMembers(clubId) {
